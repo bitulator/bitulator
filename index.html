@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="Convert dollars, sats and bitcoin, plan your stack, and keep an eye on the Bitcoin network and market — free tools, no account, no tracking." />
+<link rel="canonical" href="https://bitulator.xyz/" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23fde047'/%3E%3Ctext x='50' y='70' font-size='60' font-weight='900' text-anchor='middle' fill='%231a1602' font-family='Arial,sans-serif'%3E%E2%82%BF%3C/text%3E%3C/svg%3E" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#0b0e1a" />
@@ -282,6 +283,15 @@
     border:1px solid var(--line-soft);border-radius:10px;overflow:hidden;
   }
   .yt-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+  .mode-toggle{display:inline-flex;gap:6px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px;margin:4px 0 8px}
+  .mode-toggle button{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:.95rem;padding:8px 16px;border-radius:999px;cursor:pointer}
+  .mode-toggle button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+  .mode-note{color:var(--muted);font-size:.92rem;margin:0 0 14px}
+  body.mode-new #g-market, body.mode-new #g-network, body.mode-new #g-convert,
+  body.mode-new #g-plan, body.mode-new #g-learn, body.mode-new #your-tools,
+  body.mode-new .search-zone, body.mode-new .side-rail, body.mode-new .bottomnav{display:none}
+  body.mode-new .glance .g-item.opt{display:none}
+  body.mode-new{padding-bottom:20px}
   .yt-facade{position:absolute;inset:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#000;color:#fff;border:0;cursor:pointer;padding:16px;text-align:center}
   .yt-facade-play{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--accent,#fde047);color:#111;font-size:24px;padding-left:4px}
   .yt-facade-text{display:flex;flex-direction:column;gap:4px;font-size:.92rem;color:#cbd5e1}
@@ -554,6 +564,12 @@
   <div class="hero">
     <h1>Bitcoin, in plain English.</h1>
     <p class="lede">One page that answers the question you actually came with — what things cost in sats, what your stack could do, and what the network is doing right now.</p>
+
+    <div class="mode-toggle" role="group" aria-label="Choose your view">
+      <button type="button" id="mode-new" aria-pressed="true">New here?</button>
+      <button type="button" id="mode-pro" aria-pressed="false">I know what I&rsquo;m doing</button>
+    </div>
+    <p class="mode-note" id="mode-note">The friendly front door: the converter and the beginner&rsquo;s guide. The full dashboard is one tap away.</p>
 
     <div class="converter" aria-label="Bitcoin converter">
       <div class="conv-row">
@@ -967,7 +983,22 @@
             <div class="stat-row"><span class="k">Goal progress</span><span class="v" id="ms-goal-pct">—</span></div>
             <div class="stat-row"><span class="k">Stack at that what-if price</span><span class="v" id="ms-whatif-out">—</span></div>
           </div>
-          <p class="note">Saved only in this browser, on this device — nothing is uploaded, no account, no tracking. Clearing your browser data erases it.</p>
+          <p class="note">Saved only in this browser, on this device — nothing is uploaded, no account, no tracking. Clearing your browser data erases it — so keep a backup:</p>
+          <div class="chips" style="margin-top:8px">
+            <button type="button" class="chip" id="ms-export">Export CSV</button>
+            <button type="button" class="chip" id="ms-import-btn">Import CSV</button>
+            <button type="button" class="chip" id="ms-backup-btn">Backup / restore</button>
+            <input type="file" id="ms-import-file" accept=".csv,text/csv" hidden>
+          </div>
+          <div id="ms-backup-box" hidden style="margin-top:10px">
+            <div class="field"><label for="ms-backup-text">Your whole stack as one block of text. Copy it somewhere safe — or paste a backup here and restore it.</label>
+            <textarea id="ms-backup-text" rows="4" spellcheck="false" style="width:100%"></textarea></div>
+            <div class="chips">
+              <button type="button" class="chip" id="ms-backup-copy">Copy backup</button>
+              <button type="button" class="chip" id="ms-backup-restore">Restore from text</button>
+            </div>
+          </div>
+          <p class="note" id="ms-backup-msg" aria-live="polite"></p>
         </div>
       </article>
 
@@ -1541,7 +1572,7 @@
 
   <footer>
     <p class="footer-credit">Made by <a href="https://x.com/countbitcoin" target="_blank" rel="noopener">Unit of A Count</a> w/ ❤️</p>
-    <p class="footer-updated">Last updated November 30, 2026 · v2.12</p>
+    <p class="footer-updated">Last updated November 30, 2026 · v2.13</p>
     <div class="footer-socials" aria-label="Bitulator on social media">
       <a href="https://github.com/bitulator/bitulator" target="_blank" rel="noopener" aria-label="Bitulator on GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fde047" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.97.72 2.19.72 1.21v3.13c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
       <a href="https://x.com/Bitulatorxyz" target="_blank" rel="noopener" aria-label="Bitulator on X" title="X"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fde047" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg></a>
@@ -2074,6 +2105,79 @@
     $("ms-goal").value = stackState.goal || "";
     $("ms-whatif").value = stackState.whatif || 250000;
     $("ms-mode-buys").addEventListener("click", function(){ stackState.mode = "buys"; saveStack(); applyStackMode(); });
+  /* My Stack backup: CSV export/import + a copyable text backup. All of it
+     happens on this device — the file and the text never leave the browser. */
+  function msMsg(t){ var el = $("ms-backup-msg"); if (el) el.textContent = t; }
+  function sanitizeBuy(b){
+    if (!b || typeof b !== "object") return null;
+    var btc = parseFloat(b.btc) || 0, usd = parseFloat(b.usd) || 0;
+    if (btc <= 0 && usd <= 0) return null;
+    var date = (typeof b.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(b.date)) ? b.date : "";
+    return { id: "b" + Date.now() + "-" + Math.floor(Math.random() * 1e6), date: date, btc: btc, usd: usd, price: btc > 0 ? usd / btc : (parseFloat(b.price) || 0) };
+  }
+  function stackToCSV(){
+    var rows = ["date,btc,usd,price_per_btc"];
+    stackState.buys.forEach(function(b){
+      rows.push([b.date || "", b.btc, b.usd, b.btc > 0 ? Math.round(b.usd / b.btc * 100) / 100 : (b.price || "")].join(","));
+    });
+    return rows.join("\n");
+  }
+  $("ms-export").addEventListener("click", function(){
+    var blob = new Blob([stackToCSV()], { type: "text/csv" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "bitulator-my-stack.csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+    msMsg("CSV saved — one row per buy, ready for a spreadsheet or your accountant.");
+  });
+  $("ms-import-btn").addEventListener("click", function(){ $("ms-import-file").click(); });
+  $("ms-import-file").addEventListener("change", function(){
+    var f = this.files && this.files[0];
+    this.value = "";
+    if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function(){
+      var lines = String(rd.result || "").split(/\r?\n/), buys = [];
+      lines.forEach(function(line, idx){
+        var cells = line.split(",");
+        if (idx === 0 && /date/i.test(cells[0] || "")) return; // header
+        var b = sanitizeBuy({ date: (cells[0] || "").trim(), btc: parseFloat(cells[1]), usd: parseFloat(cells[2]), price: parseFloat(cells[3]) });
+        if (b) buys.push(b);
+      });
+      if (!buys.length){ msMsg("That file had no rows I could read — expected date, btc, usd per line."); return; }
+      if (stackState.buys.length && !window.confirm("Replace your current " + stackState.buys.length + " buys with the " + buys.length + " in this file?")) return;
+      stackState.buys = buys; stackState.mode = "buys";
+      saveStack(); applyStackMode(); renderMyStack();
+      msMsg("Imported " + buys.length + (buys.length === 1 ? " buy." : " buys."));
+    };
+    rd.readAsText(f);
+  });
+  $("ms-backup-btn").addEventListener("click", function(){
+    var box = $("ms-backup-box");
+    box.hidden = !box.hidden;
+    if (!box.hidden) $("ms-backup-text").value = JSON.stringify(stackState);
+  });
+  $("ms-backup-copy").addEventListener("click", function(){
+    var ta = $("ms-backup-text");
+    ta.value = JSON.stringify(stackState);
+    ta.select();
+    function done(){ msMsg("Backup copied — keep it somewhere safe, like a password manager note."); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done, function(){ document.execCommand("copy"); done(); });
+    else { document.execCommand("copy"); done(); }
+  });
+  $("ms-backup-restore").addEventListener("click", function(){
+    var data = null;
+    try { data = JSON.parse($("ms-backup-text").value); } catch(e){}
+    if (!data || typeof data !== "object" || !Array.isArray(data.buys)){ msMsg("That text isn't a Bitulator stack backup — paste the whole block, unchanged."); return; }
+    var buys = [];
+    data.buys.forEach(function(b){ var s = sanitizeBuy(b); if (s) buys.push(s); });
+    stackState = { mode: data.mode === "total" ? "total" : "buys", buys: buys,
+      totalBtc: parseFloat(data.totalBtc) || 0, totalUsd: parseFloat(data.totalUsd) || 0,
+      goal: parseFloat(data.goal) || 0.1, whatif: parseFloat(data.whatif) || 250000 };
+    saveStack(); applyStackMode(); renderMyStack();
+    msMsg("Backup restored — " + buys.length + (buys.length === 1 ? " buy" : " buys") + " back in place.");
+  });
     $("ms-mode-total").addEventListener("click", function(){ stackState.mode = "total"; saveStack(); applyStackMode(); });
     $("ms-unit-usd").addEventListener("click", function(){ setStackUnit("usd"); });
     $("ms-unit-btc").addEventListener("click", function(){ setStackUnit("btc"); });
@@ -3403,6 +3507,57 @@
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "acd8ca31e24a420bbc8044a495ca27f0"}'></script>
 
 <script>
+/* ---------- New here / Pro mode ----------
+   New here is the front door: converter + the basics guide (moved up under
+   the hero), everything else tucked away. Pro is the full dashboard in its
+   usual order. The choice is remembered; a ?card= deep link or a tool route
+   always opens the dashboard so the linked card is actually there. */
+(function(){
+  "use strict";
+  var KEY = "bitulator-mode";
+  var stored = null;
+  try { stored = window.localStorage.getItem(KEY); } catch(e){}
+  var deep = false;
+  try { deep = !!new URLSearchParams(window.location.search).get("card"); } catch(e){}
+  if (window.__routeCard) deep = true;
+  var mode = deep ? "pro" : (stored === "pro" ? "pro" : "new");
+  var basics = document.getElementById("g-basics");
+  var hero = document.querySelector(".hero");
+  var home = null;
+  if (basics && basics.parentNode){
+    home = document.createComment("basics-home");
+    basics.parentNode.insertBefore(home, basics);
+  }
+  function fitGlance(){
+    var g = document.querySelector(".glance");
+    if (g) document.documentElement.style.setProperty("--glance-h", g.offsetHeight + "px");
+  }
+  function apply(m, persist){
+    mode = m;
+    document.body.classList.toggle("mode-new", m === "new");
+    document.body.classList.toggle("mode-pro", m === "pro");
+    var bn = document.getElementById("mode-new"), bp = document.getElementById("mode-pro");
+    if (bn) bn.setAttribute("aria-pressed", m === "new" ? "true" : "false");
+    if (bp) bp.setAttribute("aria-pressed", m === "pro" ? "true" : "false");
+    var note = document.getElementById("mode-note");
+    if (note) note.textContent = m === "new"
+      ? "The friendly front door: the converter and the beginner\u2019s guide. The full dashboard is one tap away."
+      : "The full dashboard: all 36 tools, live. New to Bitcoin? The other tab is the gentle on-ramp.";
+    if (basics && hero && home){
+      if (m === "new") hero.parentNode.insertBefore(basics, hero.nextSibling);
+      else home.parentNode.insertBefore(basics, home);
+    }
+    if (persist){ try { window.localStorage.setItem(KEY, m); } catch(e){} }
+    fitGlance();
+    setTimeout(fitGlance, 350);
+  }
+  var bn = document.getElementById("mode-new"), bp = document.getElementById("mode-pro");
+  if (bn) bn.addEventListener("click", function(){ apply("new", true); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  if (bp) bp.addEventListener("click", function(){ apply("pro", true); });
+  apply(mode, false);
+})();
+</script>
+<script>
 /* ---------- Share buttons + ?card= deep links ---------- */
 (function(){
   "use strict";
@@ -3464,7 +3619,7 @@
   /* Deep link: ?card=<slug> scrolls to that card and highlights it briefly */
   try{
     var params = new URLSearchParams(window.location.search);
-    var wanted = params.get("card");
+    var wanted = params.get("card") || window.__routeCard || null;
     if (wanted){
       var target = null;
       for (var j = 0; j < shareCards.length; j++){
