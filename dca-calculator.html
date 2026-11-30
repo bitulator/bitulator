@@ -283,6 +283,10 @@
     border:1px solid var(--line-soft);border-radius:10px;overflow:hidden;
   }
   .yt-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+  .kit-list{list-style:none;margin:0 0 12px;padding:0}
+  .kit-list li{padding:7px 0;border-bottom:1px dashed var(--line-soft)}
+  .kit-check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:.95rem}
+  .kit-check input{margin-top:3px;width:20px;height:20px;flex:none}
   .mode-toggle{display:inline-flex;gap:6px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px;margin:4px 0 8px}
   .mode-toggle button{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:.95rem;padding:8px 16px;border-radius:999px;cursor:pointer}
   .mode-toggle button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
@@ -609,7 +613,7 @@
     <div class="search-meta" id="search-meta" aria-live="polite"></div>
     <div class="empty" id="search-empty" hidden>
       <strong>No tool matches that.</strong>
-      Try a shorter word — “fee”, “price”, “stack”, “block” — or clear the search to see all 38 tools.
+      Try a shorter word — “fee”, “price”, “stack”, “block” — or clear the search to see all 41 tools.
     </div>
   </div>
 
@@ -1029,6 +1033,47 @@
           <p class="note" id="ms-backup-msg" aria-live="polite"></p>
         </div>
       </article>
+      <article class="card wide" data-card data-share="bfifo" data-title="Tax-lot tracker (FIFO)" data-keys="tax lots fifo cost basis capital gains sell sale accountant irs tracker">
+        <div class="card-top"><div class="t"><h3>Tax-lot tracker (FIFO)</h3><p class="sub">Record a sale and see the gain, oldest coins first — the way the IRS defaults it.</p></div><button class="share-btn" type="button" aria-label="Share Tax-lot tracker (FIFO)" title="Share Tax-lot tracker (FIFO)" data-share-btn><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-feedback" aria-hidden="true">Link copied</span></button><button class="star" type="button" aria-label="Star Tax-lot tracker (FIFO)" aria-pressed="false">★</button></div>
+        <div class="body">
+          <div class="two">
+            <div class="field"><label for="fifo-date">Date of sale</label><input type="date" id="fifo-date"></div>
+            <div class="field"><label for="fifo-price">Sale price per BTC ($)</label><input type="number" id="fifo-price" min="0" step="any" inputmode="decimal"></div>
+          </div>
+          <div class="field"><label for="fifo-amt">Amount sold (BTC)</label><input type="number" id="fifo-amt" min="0" step="any" inputmode="decimal"></div>
+          <div class="chips"><button type="button" class="chip" id="fifo-add">Record sale</button>
+          <button type="button" class="chip" id="fifo-export">Export tax CSV</button></div>
+          <div id="fifo-list" style="margin-top:10px"></div>
+          <div class="stat-rows">
+            <div class="stat-row"><span class="k">Total proceeds</span><span class="v" id="fifo-proceeds">—</span></div>
+            <div class="stat-row"><span class="k">Cost basis sold</span><span class="v" id="fifo-basis">—</span></div>
+            <div class="stat-row"><span class="k">Realized gain / loss</span><span class="v" id="fifo-gain">—</span></div>
+            <div class="stat-row"><span class="k">Still holding (from My Stack buys)</span><span class="v" id="fifo-left">—</span></div>
+          </div>
+          <p class="note" id="fifo-note">Reads your buys from My Stack as the tax lots. Sales are saved only in this browser. A worksheet, not tax advice — your accountant gets the final say.</p>
+        </div>
+      </article>
+
+      <article class="card" data-card data-share="bwd" data-title="Withdrawal simulator" data-keys="withdrawal simulator dollar cost out spend retirement drawdown years last">
+        <div class="card-top"><div class="t"><h3>Withdrawal simulator</h3><p class="sub">Dollaring out, slowly: how long a stack lasts at a yearly spend.</p></div><button class="share-btn" type="button" aria-label="Share Withdrawal simulator" title="Share Withdrawal simulator" data-share-btn><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-feedback" aria-hidden="true">Link copied</span></button><button class="star" type="button" aria-label="Star Withdrawal simulator" aria-pressed="false">★</button></div>
+        <div class="body">
+          <div class="two">
+            <div class="field"><label for="wd-btc">You hold (BTC)</label><input type="number" id="wd-btc" value="0.5" min="0" step="any" inputmode="decimal"></div>
+            <div class="field"><label for="wd-years">Years to spread it over</label><input type="number" id="wd-years" value="20" min="1" max="60" step="1" inputmode="numeric"></div>
+          </div>
+          <div class="two">
+            <div class="field"><label for="wd-amt">Withdraw per year ($)</label><input type="number" id="wd-amt" value="40000" min="0" step="any" inputmode="decimal"></div>
+            <div class="field"><label for="wd-growth">Assumed yearly price growth (%)</label><input type="number" id="wd-growth" value="15" min="-50" max="100" step="any" inputmode="decimal"></div>
+          </div>
+          <div class="stat-rows">
+            <div class="stat-row"><span class="k">Verdict</span><span class="v" id="wd-verdict">—</span></div>
+            <div class="stat-row"><span class="k">Total withdrawn</span><span class="v" id="wd-out">—</span></div>
+            <div class="stat-row"><span class="k">Bitcoin left at the end</span><span class="v" id="wd-left">—</span></div>
+            <div class="stat-row"><span class="k">Value of what's left</span><span class="v" id="wd-leftval">—</span></div>
+          </div>
+          <p class="note">Simple sample math at a steady growth rate you choose — real prices zigzag. The point is the shape of the plan, not a promise.</p>
+        </div>
+      </article>
 
       <article class="card" data-card data-share="bda" data-title="DCA calculator" data-keys="dca calculator dollar cost average recurring buy weekly monthly invest">
         <div class="card-top"><div class="t"><h3>DCA calculator</h3><p class="sub">What steady small buys add up to.</p></div><button class="share-btn" type="button" aria-label="Share DCA calculator" title="Share DCA calculator" data-share-btn><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-feedback" aria-hidden="true">Link copied</span></button><button class="star" type="button" aria-label="Star DCA calculator" aria-pressed="false">★</button></div>
@@ -1188,6 +1233,22 @@
             <li><strong>Verify the address twice.</strong><span class="d">Clipboard malware swaps addresses — check first and last characters.</span></li>
             <li><strong>Small test send first.</strong><span class="d">New wallet or new address? Send a little before a lot.</span></li>
           </ul>
+        </div>
+      </article>
+      <article class="card" data-card data-share="bkit" data-title="Inheritance kit" data-keys="inheritance kit heirs estate letter seed backup checklist family will">
+        <div class="card-top"><div class="t"><h3>Inheritance kit</h3><p class="sub">So the people you love can actually find and use your bitcoin if something happens to you.</p></div><button class="share-btn" type="button" aria-label="Share Inheritance kit" title="Share Inheritance kit" data-share-btn><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-feedback" aria-hidden="true">Link copied</span></button><button class="star" type="button" aria-label="Star Inheritance kit" aria-pressed="false">★</button></div>
+        <div class="body">
+          <p class="note" style="margin-top:0">Six things, done once, checked off here (saved only in this browser):</p>
+          <ul class="kit-list">
+            <li><label class="kit-check"><input type="checkbox" data-kit="0"> <span>Recovery words stamped or engraved on metal (steel or titanium). Paper is a temporary step, never the backup itself.</span></label></li>
+            <li><label class="kit-check"><input type="checkbox" data-kit="1"> <span>The metal backup lives somewhere separate from the wallet — and a second copy somewhere else again.</span></label></li>
+            <li><label class="kit-check"><input type="checkbox" data-kit="2"> <span>A letter to your heirs exists: what Bitcoin is, that you own some, and who can help them — without the recovery words in it.</span></label></li>
+            <li><label class="kit-check"><input type="checkbox" data-kit="3"> <span>A wallet inventory is written down: which wallets and apps you use, and roughly what each one holds.</span></label></li>
+            <li><label class="kit-check"><input type="checkbox" data-kit="4"> <span>One person you trust knows the plan exists and where the letter is kept.</span></label></li>
+            <li><label class="kit-check"><input type="checkbox" data-kit="5"> <span>You have restored a wallet from the backup at least once, as a test, with a small amount.</span></label></li>
+          </ul>
+          <div class="chips"><button type="button" class="chip" id="kit-print">Print the letter template</button></div>
+          <p class="note">The letter tells your heirs what exists and who to call. It never contains your recovery words — those stay on the metal, and the letter only says where the metal is.</p>
         </div>
       </article>
 
@@ -1618,7 +1679,7 @@
 
   <footer>
     <p class="footer-credit">Made by <a href="https://x.com/countbitcoin" target="_blank" rel="noopener">Unit of A Count</a> w/ ❤️</p>
-    <p class="footer-updated">Last updated November 30, 2026 · v2.14</p>
+    <p class="footer-updated">Last updated November 30, 2026 · v2.15</p>
     <div class="footer-socials" aria-label="Bitulator on social media">
       <a href="https://github.com/bitulator/bitulator" target="_blank" rel="noopener" aria-label="Bitulator on GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fde047" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.97.72 2.19.72 1.21v3.13c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
       <a href="https://x.com/Bitulatorxyz" target="_blank" rel="noopener" aria-label="Bitulator on X" title="X"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fde047" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg></a>
@@ -2675,7 +2736,7 @@
     $("search-empty").hidden = !(q && shown === 0);
     $("search-meta").textContent = q
       ? (shown === 0 ? "" : shown + (shown===1 ? " tool matches" : " tools match") + " “" + $("tool-search").value.trim() + "”")
-      : "38 tools in 6 groups — or type to filter instantly.";
+      : "41 tools in 6 groups — or type to filter instantly.";
   }
   $("tool-search").addEventListener("input", applySearch);
   $("nav-search").addEventListener("click", function(){
@@ -3199,6 +3260,149 @@
     });
     renderFeeAlert();
   }
+
+  /* ---------- Tax-lot tracker (FIFO) over the My Stack buys ---------- */
+  var FIFO_KEY = "bitulator-fifo-sells";
+  function fifoSells(){
+    try { var s = JSON.parse(localStorage.getItem(FIFO_KEY) || "[]"); return Array.isArray(s) ? s : []; }
+    catch(e){ return []; }
+  }
+  function saveFifoSells(s){ try { localStorage.setItem(FIFO_KEY, JSON.stringify(s)); } catch(e){} }
+  function fifoCompute(){
+    var lots = stackState.buys.slice().sort(function(a, b){ return (a.date || "") < (b.date || "") ? -1 : 1; })
+      .map(function(b){ return { date: b.date || "", btc: b.btc || 0, basisPer: b.btc > 0 ? (b.usd || 0) / b.btc : (b.price || 0), left: b.btc || 0 }; });
+    var sells = fifoSells().slice().sort(function(a, b){ return (a.date || "") < (b.date || "") ? -1 : 1; });
+    var totProceeds = 0, totBasis = 0;
+    sells.forEach(function(s){
+      var need = s.btc || 0, basis = 0;
+      for (var i = 0; i < lots.length && need > 1e-12; i++){
+        var take = Math.min(lots[i].left, need);
+        if (take > 0){ basis += take * lots[i].basisPer; lots[i].left -= take; need -= take; }
+      }
+      s._basis = basis; s._gain = (s.btc || 0) * (s.price || 0) - basis; s._short = need > 1e-12 ? need : 0;
+      totProceeds += (s.btc || 0) * (s.price || 0); totBasis += basis;
+    });
+    var leftBtc = 0, leftBasis = 0;
+    lots.forEach(function(l){ leftBtc += l.left; leftBasis += l.left * l.basisPer; });
+    return { sells: sells, totProceeds: totProceeds, totBasis: totBasis, totGain: totProceeds - totBasis, leftBtc: leftBtc, leftBasis: leftBasis };
+  }
+  function renderFIFO(){
+    var list = $("fifo-list"); if (!list) return;
+    var r = fifoCompute();
+    if (!stackState.buys.length){
+      list.innerHTML = '<p class="note">Add your buys in My Stack first — they become the tax lots this card works from.</p>';
+    } else if (!r.sells.length){
+      list.innerHTML = '<p class="note">No sales recorded yet.</p>';
+    } else {
+      list.innerHTML = r.sells.map(function(s, idx){
+        return '<div class="stat-row"><span class="k">' + (s.date ? fmtStackDate(s.date) : "No date") + ' · sold ' + s.btc + ' BTC @ ' + fmtUSD(s.price) + '</span>' +
+          '<span class="v">' + (s._gain >= 0 ? "+" : "−") + fmtUSD(Math.abs(s._gain)).slice(0) + ' <button type="button" class="chip" data-fifo-del="' + idx + '" aria-label="Delete this sale">✕</button></span></div>';
+      }).join("");
+      list.querySelectorAll("[data-fifo-del]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var sells = fifoSells().slice().sort(function(a, b){ return (a.date || "") < (b.date || "") ? -1 : 1; });
+          sells.splice(parseInt(btn.getAttribute("data-fifo-del"), 10), 1);
+          saveFifoSells(sells); renderFIFO();
+        });
+      });
+    }
+    $("fifo-proceeds").textContent = fmtUSD(r.totProceeds);
+    $("fifo-basis").textContent = fmtUSD(r.totBasis);
+    $("fifo-gain").textContent = (r.totGain >= 0 ? "+$" : "−$") + Math.abs(r.totGain).toLocaleString("en-US", { maximumFractionDigits: 0 });
+    $("fifo-left").textContent = r.leftBtc.toFixed(4) + " BTC · basis " + fmtUSD(r.leftBasis);
+  }
+  if ($("fifo-add")){
+    $("fifo-date").value = stackTodayStr();
+    $("fifo-price").value = Math.round(S.price);
+    $("fifo-add").addEventListener("click", function(){
+      var btc = parseFloat($("fifo-amt").value) || 0;
+      var price = parseFloat($("fifo-price").value) || 0;
+      var date = $("fifo-date").value || stackTodayStr();
+      if (btc <= 0 || price <= 0){ $("fifo-note").textContent = "Enter the amount sold and the sale price first."; return; }
+      var sells = fifoSells();
+      sells.push({ date: date, btc: btc, price: price });
+      saveFifoSells(sells);
+      $("fifo-amt").value = "";
+      renderFIFO();
+      $("fifo-note").textContent = "Sale recorded. Oldest coins were spent first (FIFO). A worksheet, not tax advice.";
+    });
+    $("fifo-export").addEventListener("click", function(){
+      var r = fifoCompute();
+      var rows = ["date_sold,btc_sold,price_per_btc,proceeds,cost_basis,gain"];
+      r.sells.forEach(function(s){
+        rows.push([s.date || "", s.btc, s.price, Math.round((s.btc || 0) * (s.price || 0) * 100) / 100, Math.round(s._basis * 100) / 100, Math.round(s._gain * 100) / 100].join(","));
+      });
+      var blob = new Blob([rows.join("\n")], { type: "text/csv" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = "bitulator-tax-lots.csv";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+    });
+    renderFIFO();
+    // Keep the lots in step when My Stack changes under us.
+    var msList = $("ms-list");
+    if (msList && "MutationObserver" in window) new MutationObserver(function(){ renderFIFO(); }).observe(msList, { childList: true });
+  }
+
+  /* ---------- Withdrawal simulator ---------- */
+  function renderWD(){
+    if (!$("wd-btc")) return;
+    var btc = Math.max(0, parseFloat($("wd-btc").value) || 0);
+    var years = Math.max(1, Math.min(60, Math.round(parseFloat($("wd-years").value) || 0)));
+    var amt = Math.max(0, parseFloat($("wd-amt").value) || 0);
+    var g = (parseFloat($("wd-growth").value) || 0) / 100;
+    var price = S.price, out = 0, ranOut = 0;
+    for (var y = 1; y <= years; y++){
+      price *= (1 + g);
+      if (price <= 0){ ranOut = y; break; }
+      var value = btc * price;
+      var take = Math.min(amt, value);
+      out += take; btc -= take / price;
+      if (btc <= 1e-10){ btc = 0; if (y < years) ranOut = y; break; }
+    }
+    $("wd-verdict").textContent = ranOut ? "Runs out in year " + ranOut : "Lasts all " + years + " years";
+    $("wd-out").textContent = fmtUSD(out);
+    $("wd-left").textContent = btc.toFixed(4) + " BTC";
+    $("wd-leftval").textContent = fmtUSD(btc * price);
+  }
+  ["wd-btc", "wd-years", "wd-amt", "wd-growth"].forEach(function(id){
+    var el = $(id); if (el) el.addEventListener("input", renderWD);
+  });
+  renderWD();
+
+  /* ---------- Inheritance kit ---------- */
+  (function(){
+    var KEY = "bitulator-kit-checks";
+    var boxes = document.querySelectorAll("[data-kit]");
+    if (!boxes.length) return;
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e){}
+    boxes.forEach(function(b){
+      var k = b.getAttribute("data-kit");
+      b.checked = !!saved[k];
+      b.addEventListener("change", function(){
+        saved[k] = b.checked;
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e){}
+      });
+    });
+    var btn = $("kit-print");
+    if (btn) btn.addEventListener("click", function(){
+      var w = window.open("", "_blank");
+      if (!w) return;
+      var html = "<!doctype html><html><head><title>Letter to my heirs — Bitulator</title><style>body{font-family:Georgia,serif;max-width:640px;margin:40px auto;padding:0 20px;line-height:1.65;color:#111}h1{font-size:22px} .b{border-bottom:1px solid #999;display:inline-block;min-width:220px} li{margin:6px 0}</style></head><body>" +
+        "<h1>To the people I love — about my Bitcoin</h1>" +
+        "<p>From: <span class='b'>&nbsp;</span> &nbsp; Date: <span class='b'>&nbsp;</span></p>" +
+        "<p>If you are reading this, something has happened to me, and I need you to know: I own bitcoin. It is real money, it may be a meaningful part of what I leave behind, and it can be recovered — but only with the backup I prepared. There is no bank and no reset button, so please go slowly and do not trust anyone who contacts you about it first.</p>" +
+        "<p><strong>What I own</strong> (wallets and roughly what each holds):</p><ul><li><span class='b' style='min-width:420px'>&nbsp;</span></li><li><span class='b' style='min-width:420px'>&nbsp;</span></li><li><span class='b' style='min-width:420px'>&nbsp;</span></li></ul>" +
+        "<p><strong>Where the backup is:</strong> my recovery words are stamped/engraved on metal, kept at <span class='b' style='min-width:280px'>&nbsp;</span>. A second copy is at <span class='b' style='min-width:280px'>&nbsp;</span>. The words themselves are never in this letter, in any email, or in any photo.</p>" +
+        "<p><strong>Who can help:</strong> <span class='b' style='min-width:320px'>&nbsp;</span> understands Bitcoin and has agreed to help you. Verify it is really them before sharing anything.</p>" +
+        "<p><strong>First steps:</strong> (1) Do nothing in a hurry — the bitcoin is not going anywhere. (2) Never type the recovery words into a website. (3) Restore the wallet on a device you own, using the wallet app named above, and check the balance before moving anything. (4) Talk to a tax professional before selling.</p>" +
+        "<p>Thank you for taking care of this. — <span class='b'>&nbsp;</span></p>" +
+        "<script>window.onload=function(){window.print();};<\/script></body></html>";
+      w.document.write(html);
+      w.document.close();
+    });
+  })();
 
   /* ---------- UTXO consolidation ---------- */
   function fmtSatsUSD(sats){
@@ -3744,7 +3948,7 @@
     var note = document.getElementById("mode-note");
     if (note) note.textContent = m === "new"
       ? "The friendly front door: the converter and the beginner\u2019s guide. The full dashboard is one tap away."
-      : "The full dashboard: all 38 tools, live. New to Bitcoin? The other tab is the gentle on-ramp.";
+      : "The full dashboard: all 41 tools, live. New to Bitcoin? The other tab is the gentle on-ramp.";
     if (basics && hero && home){
       if (m === "new") hero.parentNode.insertBefore(basics, hero.nextSibling);
       else home.parentNode.insertBefore(basics, home);
