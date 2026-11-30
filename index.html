@@ -558,14 +558,14 @@
     <div class="converter" aria-label="Bitcoin converter">
       <div class="conv-row">
         <div class="conv-amount">
-          <label for="conv-amount" id="conv-amount-label">Amount in USD</label>
-          <input type="number" id="conv-amount" value="100" min="0" step="any" inputmode="decimal" />
+          <label for="conv-amount" id="conv-amount-label">Amount in SAT</label>
+          <input type="number" id="conv-amount" value="100000" min="0" step="any" inputmode="decimal" />
         </div>
         <div>
           <label class="sr" for="conv-toggle">Amount unit</label>
           <div class="toggle" id="conv-toggle" role="group" aria-label="Amount unit">
-            <button type="button" id="dir-usd" aria-pressed="true">USD</button>
-            <button type="button" id="dir-sat" aria-pressed="false">SAT</button>
+            <button type="button" id="dir-usd" aria-pressed="false">USD</button>
+            <button type="button" id="dir-sat" aria-pressed="true">SAT</button>
             <button type="button" id="dir-btc" aria-pressed="false">BTC</button>
           </div>
         </div>
@@ -617,7 +617,6 @@
             <span class="tag sample" data-badge="price">Sample</span>
           </div>
           <div class="tf-row" role="group" aria-label="Chart time frame">
-            <button type="button" class="tf-btn" data-range="1MIN" aria-pressed="false">1 Min</button>
             <button type="button" class="tf-btn" data-range="1H" aria-pressed="false">1H</button>
             <button type="button" class="tf-btn" data-range="24H" aria-pressed="false">24H</button>
             <button type="button" class="tf-btn" data-range="7D" aria-pressed="false">7D</button>
@@ -732,7 +731,6 @@
           <div class="stat-rows">
             <div class="stat-row"><span class="k">Hashrate</span><span class="v" id="net-hashrate">—</span></div>
             <div class="stat-row"><span class="k">Waiting in mempool</span><span class="v" id="net-mempool">—</span></div>
-            <div class="stat-row"><span class="k">Reachable nodes</span><span class="v" id="net-nodes">—</span></div>
             <div class="stat-row"><span class="k">Avg block time</span><span class="v" id="net-blocktime">—</span></div>
           </div>
         </div>
@@ -886,8 +884,8 @@
         <div class="body">
           <div class="stat-rows">
             <div class="stat-row"><span class="k">New cars <span class="note">(~$48k avg)</span></span><span class="v" id="buys-cars">—</span></div>
-            <div class="stat-row"><span class="k">Gold <span class="note">(oz, ~$2,650)</span></span><span class="v" id="buys-gold">—</span></div>
-            <div class="stat-row"><span class="k">Median US home <span class="note">(~$420k)</span></span><span class="v" id="buys-home">—</span></div>
+            <div class="stat-row"><span class="k">Gold <span class="note" id="buys-gold-note">(oz, ~$3,620)</span></span><span class="v" id="buys-gold">—</span></div>
+            <div class="stat-row"><span class="k">Median US home <span class="note">(~$417k, Oct 2026)</span></span><span class="v" id="buys-home">—</span></div>
             <div class="stat-row"><span class="k">Years of groceries <span class="note">(~$6k/yr)</span></span><span class="v" id="buys-food">—</span></div>
           </div>
           <p class="note">Comparison prices are round sample figures.</p>
@@ -1543,7 +1541,7 @@
 
   <footer>
     <p class="footer-credit">Made by <a href="https://x.com/countbitcoin" target="_blank" rel="noopener">Unit of A Count</a> w/ ❤️</p>
-    <p class="footer-updated">Last updated November 30, 2026 · v2.11</p>
+    <p class="footer-updated">Last updated November 30, 2026 · v2.12</p>
     <div class="footer-socials" aria-label="Bitulator on social media">
       <a href="https://github.com/bitulator/bitulator" target="_blank" rel="noopener" aria-label="Bitulator on GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fde047" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.97.72 2.19.72 1.21v3.13c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
       <a href="https://x.com/Bitulatorxyz" target="_blank" rel="noopener" aria-label="Bitulator on X" title="X"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fde047" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg></a>
@@ -1704,7 +1702,7 @@
   }
 
   /* Hero converter — three-way: USD / SAT / BTC */
-  var convUnit = "usd";
+  var convUnit = "sat";
   var calcUnit = "btc";
   function renderConverter(){
     var amt = parseFloat($("conv-amount").value) || 0;
@@ -1732,8 +1730,8 @@
     $("wage-out").textContent = fmtSats(wage / S.price * 1e8);
     // What 1 BTC buys
     $("buys-cars").textContent = (S.price/48000).toFixed(1);
-    $("buys-gold").textContent = (S.price/2650).toFixed(1) + " oz";
-    $("buys-home").textContent = Math.round(S.price/420000*100) + "% of one";
+    $("buys-gold").textContent = (S.price/(S.goldOz || 3620)).toFixed(1) + " oz";
+    $("buys-home").textContent = Math.round(S.price/416700*100) + "% of one";
     $("buys-food").textContent = (S.price/6000).toFixed(1) + " yrs";
     // Moscow time
     var spd = Math.round(1e8 / S.price);
@@ -2252,7 +2250,6 @@
   /* Per-range config: how far back, candle size for the live fetch, and how
      to fake the series when live data can't load. */
   var RANGES = {
-    "1MIN":{ days:1/48, gran:60,    granLabel:"1-minute closes",  sub:"The last 30 minutes, minute by minute.",   aria:"last 30 minutes", sample:{ n:30,  stepMs:60*1000,    start:0.998, vol:0.0015 } },
     "1H":  { days:1/24, gran:60,    granLabel:"1-minute closes",  sub:"The last hour, scrubbed by your thumb.",     aria:"last hour",     sample:{ n:60,  stepMs:60*1000,    start:0.998, vol:0.0015 } },
     "24H": { days:1,    gran:900,   granLabel:"15-minute closes", sub:"The last 24 hours, scrubbed by your thumb.",  aria:"last 24 hours", sample:{ n:96,  stepMs:15*60*1000, start:0.99, vol:0.004 } },
     "7D":  { days:7,    gran:3600,  granLabel:"hourly closes",    sub:"The last 7 days, scrubbed by your thumb.",   aria:"last 7 days",   sample:{ n:168, stepMs:3600*1000,  start:0.97, vol:0.006 } },
@@ -2332,7 +2329,7 @@
       var ath = 0, athT = 0;
       rows.forEach(function(r){ var hv = isFinite(r.h) ? r.h : r.p; if (hv > ath){ ath = hv; athT = r.t; } });
       if (ath > 0){ liveATH = ath; if (athT > 0) liveATHDate = new Date(athT); }
-      try { renderPriceCards(); renderGlance(); renderDrawdown(); } catch(e){}
+      try { renderPriceCards(); renderGlance(); renderDrawdown(); renderOnThisDay(); } catch(e){}
       // Recent years can also supplement the year-start series.
       try { mergeYearStart(yearStartFromDailyRows(rows)); } catch(e){}
       return maSeries;
@@ -2361,7 +2358,7 @@
   }
   function fmtPointWhen(t){
     var dt = new Date(t);
-    if (chartRange === "1H" || chartRange === "1MIN")
+    if (chartRange === "1H")
       return dt.toLocaleTimeString("en-US",{hour:"numeric", minute:"2-digit"});
     if (chartRange === "24H")
       return dt.toLocaleDateString("en-US",{month:"short", day:"numeric"}) + ", " +
@@ -2469,17 +2466,6 @@
       Object.keys(byTime).forEach(function(k){ rows.push({ t: parseInt(k,10)*1000, p: byTime[k] }); });
       rows.sort(function(a,b){ return a.t - b.t; });
       if (rows.length < 10) throw new Error("short");
-      if (key === "1MIN"){
-        // Last 30 minutes only: keep the most recent ~30 one-minute candles.
-        var cutoff = endMs - 30*60*1000 - 1000;
-        rows = rows.filter(function(r){ return r.t >= cutoff; });
-        if (rows.length > 30) rows = rows.slice(rows.length - 30);
-        if (rows.length < 10) throw new Error("short");
-        // The still-forming current minute reads best from the live spot price.
-        if (rows.length && typeof S !== "undefined" && S.live && S.live.price && S.price > 0){
-          rows[rows.length-1].p = S.price;
-        }
-      }
       return rows;
     });
   }
@@ -2958,23 +2944,18 @@
     refreshChange24();
     refresh1HIfActive();
   }, 30000);
-  /* The 1 Min view is the live tape: while it is selected, refresh its
-     last-30-minutes line about every 20 seconds (spot price included)
-     so the still-forming minute keeps moving. Other ranges are untouched. */
-  function refresh1MinIfActive(){
-    if (chartRange !== "1MIN") return;
-    var req = ++chartReq;
-    fetchCandles("1MIN").then(function(data){
-      if (req !== chartReq || chartRange !== "1MIN") return;
-      chartLive = true;
-      setChartData(data);
-    }).catch(function(){});
-  }
-  setInterval(function(){
-    if (chartRange !== "1MIN") return;
-    refreshSpotPrice();
-    refresh1MinIfActive();
-  }, 20000);
+
+  // Gold for the "what 1 BTC buys" card: live PAXG spot (a tokenized ounce
+  // of gold) from Coinbase, with a dated fallback figure if it can't load.
+  getJSON("https://api.coinbase.com/v2/prices/PAXG-USD/spot").then(function(j){
+    var g = parseFloat(j && j.data && j.data.amount);
+    if (g > 0){
+      S.goldOz = g;
+      var gn = $("buys-gold-note");
+      if (gn) gn.textContent = "(oz, live ~$" + Math.round(g).toLocaleString("en-US") + ")";
+      try { renderPriceCards(); } catch(e){}
+    }
+  }).catch(function(){});
 
   getJSON("https://mempool.space/api/v1/fees/recommended").then(function(j){
     if (j && j.fastestFee){
@@ -3290,12 +3271,6 @@
     var el = $("net-hashrate");
     if (el) el.textContent = (isFinite(hr) && hr > 0) ? fmtNum(hr/1e18) + " EH/s" : "—";
   }).catch(function(){ var el = $("net-hashrate"); if (el) el.textContent = "—"; });
-
-  getJSON("https://bitnodes.io/api/v1/snapshots/latest/").then(function(j){
-    var n = j && parseInt(j.total_nodes, 10);
-    var el = $("net-nodes");
-    if (el) el.textContent = (isFinite(n) && n > 0) ? fmtNum(n) : "—";
-  }).catch(function(){ var el = $("net-nodes"); if (el) el.textContent = "—"; });
 
   /* Chart: load the default range (3M) live; loadChartRange falls back to
      that range's sample series when Coinbase candles can't load. */
