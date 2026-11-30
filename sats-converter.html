@@ -609,7 +609,7 @@
     <div class="search-meta" id="search-meta" aria-live="polite"></div>
     <div class="empty" id="search-empty" hidden>
       <strong>No tool matches that.</strong>
-      Try a shorter word — “fee”, “price”, “stack”, “block” — or clear the search to see all 36 tools.
+      Try a shorter word — “fee”, “price”, “stack”, “block” — or clear the search to see all 38 tools.
     </div>
   </div>
 
@@ -884,6 +884,34 @@
             <div class="stat-row"><span class="k">About an hour</span><span class="v" id="fee-hour">—</span></div>
           </div>
           <p class="note" id="fee-note">140 vB ≈ a typical one-input, two-output SegWit send.</p>
+          <div class="field" style="margin-top:14px">
+            <label for="fee-alert-th">Fee alert — ping me when the fast fee drops to (sat/vB)</label>
+            <div class="chips" style="align-items:center">
+              <input type="number" id="fee-alert-th" value="10" min="1" step="1" inputmode="numeric" style="max-width:110px">
+              <button type="button" class="chip" id="fee-alert-btn">Alert me</button>
+            </div>
+            <p class="note" id="fee-alert-note">Checks every minute while this page is open. Nothing is sent anywhere — the alert fires right here in your browser.</p>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-card data-share="butx" data-title="UTXO consolidation calculator" data-keys="utxo consolidation calculator consolidate coins dust inputs fees cheap later wallet">
+        <div class="card-top"><div class="t"><h3>UTXO consolidation calculator</h3><p class="sub">What it costs to sweep many small coins into one — now, or later at higher fees.</p></div><button class="share-btn" type="button" aria-label="Share UTXO consolidation calculator" title="Share UTXO consolidation calculator" data-share-btn><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-feedback" aria-hidden="true">Link copied</span></button><button class="star" type="button" aria-label="Star UTXO consolidation calculator" aria-pressed="false">★</button></div>
+        <div class="body">
+          <div class="two">
+            <div class="field"><label for="utx-count">Number of UTXOs (separate coins)</label><input type="number" id="utx-count" value="12" min="1" step="1" inputmode="numeric"></div>
+            <div class="field"><label for="utx-type">Wallet type</label><select id="utx-type"><option value="68" selected>Native SegWit (bc1q…)</option><option value="57.5">Taproot (bc1p…)</option><option value="148">Legacy (1… or 3…)</option></select></div>
+          </div>
+          <div class="two">
+            <div class="field"><label for="utx-fee-now">Fee rate now (sat/vB)</label><input type="number" id="utx-fee-now" value="12" min="1" step="any" inputmode="decimal"></div>
+            <div class="field"><label for="utx-fee-later">Fee rate later (sat/vB)</label><input type="number" id="utx-fee-later" value="100" min="1" step="any" inputmode="decimal"></div>
+          </div>
+          <div class="stat-rows">
+            <div class="stat-row"><span class="k">Consolidation size</span><span class="v" id="utx-size">—</span></div>
+            <div class="stat-row"><span class="k">Cost to do it now</span><span class="v" id="utx-now">—</span></div>
+            <div class="stat-row"><span class="k">Same cleanup later</span><span class="v" id="utx-later">—</span></div>
+            <div class="stat-row"><span class="k">Saved by doing it now</span><span class="v" id="utx-save">—</span></div>
+          </div>
+          <p class="note" id="utx-note">Every small coin you have ever received costs a fee to spend later. Sweeping them into one coin while fees are cheap is the oldest money-saver in Bitcoin.</p>
         </div>
       </article>
 
@@ -1017,6 +1045,24 @@
             <div class="stat-row"><span class="k">Projected value</span><span class="v" id="dca-val">—</span></div>
           </div>
           <p class="note">Simple sample math: buys at a price growing evenly at the rate you set. Not a prediction.</p>
+        </div>
+      </article>
+      <article class="card" data-card data-share="bdbt" data-title="DCA backtest" data-keys="dca backtest historical dollar cost averaging what if bought every week since past performance">
+        <div class="card-top"><div class="t"><h3>DCA backtest</h3><p class="sub">What steady buys would have done — on real prices, not a guess.</p></div><button class="share-btn" type="button" aria-label="Share DCA backtest" title="Share DCA backtest" data-share-btn><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-feedback" aria-hidden="true">Link copied</span></button><button class="star" type="button" aria-label="Star DCA backtest" aria-pressed="false">★</button></div>
+        <div class="body">
+          <div class="two">
+            <div class="field"><label for="dbt-amt">Buy amount ($)</label><input type="number" id="dbt-amt" value="20" min="1" step="any" inputmode="decimal"></div>
+            <div class="field"><label for="dbt-freq">How often</label><select id="dbt-freq"><option value="7" selected>Weekly</option><option value="14">Every 2 weeks</option><option value="30.44">Monthly</option></select></div>
+          </div>
+          <div class="field"><label for="dbt-start">Starting in</label><select id="dbt-start"><option value="2016">2016</option><option value="2017">2017</option><option value="2018">2018</option><option value="2019" selected>2019</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option></select></div>
+          <div class="stat-rows">
+            <div class="stat-row"><span class="k">You would have put in</span><span class="v" id="dbt-in">—</span></div>
+            <div class="stat-row"><span class="k">You would hold</span><span class="v" id="dbt-btc">—</span></div>
+            <div class="stat-row"><span class="k">Worth today</span><span class="v" id="dbt-val">—</span></div>
+            <div class="stat-row"><span class="k">Gain</span><span class="v" id="dbt-gain">—</span></div>
+            <div class="stat-row"><span class="k">Same money as one lump sum on day one</span><span class="v" id="dbt-lump">—</span></div>
+          </div>
+          <p class="note" id="dbt-note">Loading the real price history…</p>
         </div>
       </article>
 
@@ -1572,7 +1618,7 @@
 
   <footer>
     <p class="footer-credit">Made by <a href="https://x.com/countbitcoin" target="_blank" rel="noopener">Unit of A Count</a> w/ ❤️</p>
-    <p class="footer-updated">Last updated November 30, 2026 · v2.13</p>
+    <p class="footer-updated">Last updated November 30, 2026 · v2.14</p>
     <div class="footer-socials" aria-label="Bitulator on social media">
       <a href="https://github.com/bitulator/bitulator" target="_blank" rel="noopener" aria-label="Bitulator on GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fde047" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.97.72 2.19.72 1.21v3.13c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
       <a href="https://x.com/Bitulatorxyz" target="_blank" rel="noopener" aria-label="Bitulator on X" title="X"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fde047" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg></a>
@@ -2433,7 +2479,7 @@
       var ath = 0, athT = 0;
       rows.forEach(function(r){ var hv = isFinite(r.h) ? r.h : r.p; if (hv > ath){ ath = hv; athT = r.t; } });
       if (ath > 0){ liveATH = ath; if (athT > 0) liveATHDate = new Date(athT); }
-      try { renderPriceCards(); renderGlance(); renderDrawdown(); renderOnThisDay(); } catch(e){}
+      try { renderPriceCards(); renderGlance(); renderDrawdown(); renderOnThisDay(); renderDBT(); } catch(e){}
       // Recent years can also supplement the year-start series.
       try { mergeYearStart(yearStartFromDailyRows(rows)); } catch(e){}
       return maSeries;
@@ -2629,7 +2675,7 @@
     $("search-empty").hidden = !(q && shown === 0);
     $("search-meta").textContent = q
       ? (shown === 0 ? "" : shown + (shown===1 ? " tool matches" : " tools match") + " “" + $("tool-search").value.trim() + "”")
-      : "36 tools in 6 groups — or type to filter instantly.";
+      : "38 tools in 6 groups — or type to filter instantly.";
   }
   $("tool-search").addEventListener("input", applySearch);
   $("nav-search").addEventListener("click", function(){
@@ -2986,6 +3032,21 @@
 
   /* ---------- Live data ---------- */
   var jsonCache = {};
+  var deferredDone = {};
+  function deferUntilVisible(key, el, fn){
+    // Below-fold feeds load when their card is near the screen instead of
+    // all at once on page open; an 8-second fallback means no card is ever
+    // left empty, and without IntersectionObserver it just loads.
+    if (deferredDone[key]) return;
+    function run(){ if (deferredDone[key]) return; deferredDone[key] = true; try { fn(); } catch(e){} }
+    if (!el || !("IntersectionObserver" in window)){ run(); return; }
+    var io = new IntersectionObserver(function(entries){
+      for (var i = 0; i < entries.length; i++)
+        if (entries[i].isIntersecting){ io.disconnect(); run(); return; }
+    }, { rootMargin: "600px" });
+    io.observe(el);
+    setTimeout(run, 8000);
+  }
   function getJSON(url){
     // Consolidate the mempool.space / Blockstream calls: every card and the
     // glance bar share one fetch per endpoint per minute, and simultaneous
@@ -3044,10 +3105,14 @@
     }).catch(function(){});
   }
   setInterval(function(){
+    if (document.hidden) return;
     refreshSpotPrice();
     refreshChange24();
     refresh1HIfActive();
   }, 30000);
+  document.addEventListener("visibilitychange", function(){
+    if (!document.hidden){ try { refreshSpotPrice(); } catch(e){} }
+  });
 
   // Gold for the "what 1 BTC buys" card: live PAXG spot (a tokenized ounce
   // of gold) from Coinbase, with a dated fallback figure if it can't load.
@@ -3061,12 +3126,146 @@
     }
   }).catch(function(){});
 
-  getJSON("https://mempool.space/api/v1/fees/recommended").then(function(j){
-    if (j && j.fastestFee){
-      S.fees = { fast: j.fastestFee, half: j.halfHourFee || j.fastestFee, hour: j.hourFee || j.fastestFee };
-      S.feesLive = true; S.live.fee = true; markLive(); renderGlance(); renderPriceCards();
+  function refreshFees(){
+    return getJSON("https://mempool.space/api/v1/fees/recommended").then(function(j){
+      if (j && j.fastestFee){
+        S.fees = { fast: j.fastestFee, half: j.halfHourFee || j.fastestFee, hour: j.hourFee || j.fastestFee };
+        S.feesLive = true; S.live.fee = true; markLive(); renderGlance(); renderPriceCards();
+        var fu = $("utx-fee-now");
+        if (fu && !fu.dataset.touched) fu.value = S.fees.fast;
+        try { renderUTXO(); } catch(e){}
+        try { checkFeeAlert(); } catch(e){}
+      }
+    }).catch(function(){});
+  }
+  refreshFees();
+  setInterval(function(){ if (!document.hidden) refreshFees(); }, 60000);
+
+  /* ---------- Fee alert: a browser notification when the fast fee falls
+     to your number. Checked against the minute-by-minute fee refresh;
+     the setting lives only in this browser. ---------- */
+  var FEE_ALERT_KEY = "bitulator-fee-alert";
+  function feeAlertState(){
+    try { var s = JSON.parse(localStorage.getItem(FEE_ALERT_KEY) || "null"); return (s && s.threshold > 0) ? s : null; }
+    catch(e){ return null; }
+  }
+  function renderFeeAlert(){
+    var btn = $("fee-alert-btn"), note = $("fee-alert-note"), th = $("fee-alert-th");
+    if (!btn || !note) return;
+    var st = feeAlertState();
+    if (st){
+      btn.textContent = "Alert is on — tap to turn off";
+      if (th && document.activeElement !== th) th.value = st.threshold;
+      note.textContent = st.fired
+        ? "Ding — the fast fee reached " + st.threshold + " sat/vB. It re-arms once fees climb back above your number."
+        : "Watching: the fast fee is " + (S.fees ? S.fees.fast + " sat/vB" : "loading") + " — you will get a notification the moment it reaches " + st.threshold + " sat/vB or below. Works while this page is open (the installed app counts).";
+    } else {
+      btn.textContent = "Alert me";
+      note.textContent = "Checks every minute while this page is open. Nothing is sent anywhere — the alert fires right here in your browser.";
     }
-  }).catch(function(){});
+  }
+  function checkFeeAlert(){
+    var st = feeAlertState();
+    if (!st || !S.fees) return;
+    if (S.fees.fast <= st.threshold && !st.fired){
+      st.fired = true;
+      try { localStorage.setItem(FEE_ALERT_KEY, JSON.stringify(st)); } catch(e){}
+      if ("Notification" in window && Notification.permission === "granted"){
+        try { new Notification("Bitulator fee alert", { body: "Fast fee is " + S.fees.fast + " sat/vB — at or below your " + st.threshold + " sat/vB mark. Cheap window to send or consolidate." }); } catch(e){}
+      }
+      renderFeeAlert();
+    } else if (S.fees.fast > st.threshold && st.fired){
+      st.fired = false;
+      try { localStorage.setItem(FEE_ALERT_KEY, JSON.stringify(st)); } catch(e){}
+      renderFeeAlert();
+    }
+  }
+  if ($("fee-alert-btn")){
+    $("fee-alert-btn").addEventListener("click", function(){
+      if (feeAlertState()){
+        try { localStorage.removeItem(FEE_ALERT_KEY); } catch(e){}
+        renderFeeAlert();
+        return;
+      }
+      var th = Math.max(1, Math.round(parseFloat($("fee-alert-th").value) || 0));
+      if (!th){ $("fee-alert-note").textContent = "Set a fee number first — like 10 sat/vB."; return; }
+      function arm(){
+        try { localStorage.setItem(FEE_ALERT_KEY, JSON.stringify({ threshold: th, fired: false })); } catch(e){}
+        renderFeeAlert(); checkFeeAlert();
+      }
+      if ("Notification" in window && Notification.permission === "default"){
+        Notification.requestPermission().then(function(){ arm(); }).catch(function(){ arm(); });
+      } else arm();
+    });
+    renderFeeAlert();
+  }
+
+  /* ---------- UTXO consolidation ---------- */
+  function fmtSatsUSD(sats){
+    return fmtNum(sats) + " sats · " + fmtUSD(sats / 1e8 * S.price, 2);
+  }
+  function renderUTXO(){
+    var nEl = $("utx-count"); if (!nEl) return;
+    var n = Math.max(1, Math.round(parseFloat(nEl.value) || 0));
+    var inVB = parseFloat($("utx-type").value) || 68;
+    var feeNow = Math.max(0, parseFloat($("utx-fee-now").value) || 0);
+    var feeLater = Math.max(0, parseFloat($("utx-fee-later").value) || 0);
+    var vsize = 10.5 + n * inVB + 31;
+    var now = vsize * feeNow, later = vsize * feeLater;
+    $("utx-size").textContent = fmtNum(Math.round(vsize)) + " vB · " + n + (n === 1 ? " coin" : " coins") + " → 1";
+    $("utx-now").textContent = fmtSatsUSD(now);
+    $("utx-later").textContent = fmtSatsUSD(later);
+    var save = later - now;
+    $("utx-save").textContent = save > 0 ? fmtSatsUSD(save) : "—";
+    $("utx-note").textContent = save > 0
+      ? "Every small coin you have ever received costs a fee to spend later. At these rates, sweeping them into one coin now saves real money."
+      : "On these numbers waiting wins — the 'later' rate you set is not higher than today's. Try a busier future fee to see why people consolidate in quiet windows.";
+  }
+  ["utx-count", "utx-type", "utx-fee-now", "utx-fee-later"].forEach(function(id){
+    var el = $(id); if (!el) return;
+    el.addEventListener("input", function(){ if (id === "utx-fee-now") el.dataset.touched = "1"; renderUTXO(); });
+    el.addEventListener("change", renderUTXO);
+  });
+  renderUTXO();
+
+  /* ---------- DCA backtest ---------- */
+  function renderDBT(){
+    var note = $("dbt-note"); if (!note) return;
+    if (!dailyHistoryCache || dailyHistoryCache.length < 30){
+      note.textContent = "Loading the real price history…";
+      return;
+    }
+    var amt = Math.max(0, parseFloat($("dbt-amt").value) || 0);
+    var stepDays = parseFloat($("dbt-freq").value) || 7;
+    var year = parseInt($("dbt-start").value, 10) || 2019;
+    var startTs = Date.UTC(year, 0, 1);
+    var rows = dailyHistoryCache, i = 0;
+    while (i < rows.length && rows[i].t < startTs) i++;
+    if (i >= rows.length){ note.textContent = "No price history that far forward — try an earlier start."; return; }
+    var btc = 0, buys = 0, nextT = rows[i].t, firstP = rows[i].p;
+    for (; i < rows.length; i++){
+      if (rows[i].t >= nextT){
+        btc += amt / rows[i].p; buys++;
+        nextT = rows[i].t + stepDays * 864e5;
+      }
+    }
+    var invested = buys * amt;
+    var value = btc * S.price;
+    var gain = invested > 0 ? (value / invested - 1) * 100 : 0;
+    var lumpBtc = firstP > 0 ? invested / firstP : 0;
+    $("dbt-in").textContent = fmtUSD(invested) + " over " + buys + " buys";
+    $("dbt-btc").textContent = btc.toFixed(4) + " BTC";
+    $("dbt-val").textContent = fmtUSD(value);
+    $("dbt-gain").textContent = (gain >= 0 ? "+" : "−") + Math.abs(gain).toFixed(1) + "%";
+    $("dbt-lump").textContent = lumpBtc.toFixed(4) + " BTC · " + fmtUSD(lumpBtc * S.price) + " today";
+    note.textContent = "Real daily closing prices (Coinbase, 2015 → today), buying on the first trading day of each period. The lump sum wins when the start was a low — the steady buys win on sleep. Past performance is not a prediction.";
+  }
+  ["dbt-amt", "dbt-freq", "dbt-start"].forEach(function(id){
+    var el = $(id); if (!el) return;
+    el.addEventListener("input", renderDBT);
+    el.addEventListener("change", renderDBT);
+  });
+  renderDBT();
 
   getJSON("https://api.alternative.me/fng/?limit=1").then(function(j){
     var v = j && j.data && j.data[0] && parseInt(j.data[0].value, 10);
@@ -3246,9 +3445,10 @@
       renderNewsList();
     }).catch(function(){ renderNewsError(); });
   }
-  refreshNews();
-  /* Refresh the headlines about every 15 minutes while the page is open. */
-  setInterval(refreshNews, 15 * 60 * 1000);
+  deferUntilVisible("bnw", document.querySelector('[data-share="bnw"]'), refreshNews);
+  /* Refresh the headlines about every 15 minutes while the page is open
+     and visible — a background tab stops polling. */
+  setInterval(function(){ if (!document.hidden) refreshNews(); }, 15 * 60 * 1000);
 
   /* ---------- Bitcoin Macro News: CoinDesk, Cointelegraph and Decrypt
      via rss2json — Bitcoin-only filter, exactly as the original card:
@@ -3344,9 +3544,10 @@
       renderMacroNewsList();
     }).catch(function(){ renderMacroNewsError(); });
   }
-  refreshMacroNews();
-  /* Refresh the macro headlines every 5 minutes while the page is open. */
-  setInterval(refreshMacroNews, 5 * 60 * 1000);
+  deferUntilVisible("bmn", document.querySelector('[data-share="bmn"]'), refreshMacroNews);
+  /* Refresh the macro headlines every 5 minutes while the page is open
+     and visible — a background tab stops polling. */
+  setInterval(function(){ if (!document.hidden) refreshMacroNews(); }, 5 * 60 * 1000);
 
   /* ---------- Mayer / ATH + year-start supplement: the long Coinbase
      daily history (also feeds the chart's 200-week MA — one cached fetch).
@@ -3542,7 +3743,7 @@
     var note = document.getElementById("mode-note");
     if (note) note.textContent = m === "new"
       ? "The friendly front door: the converter and the beginner\u2019s guide. The full dashboard is one tap away."
-      : "The full dashboard: all 36 tools, live. New to Bitcoin? The other tab is the gentle on-ramp.";
+      : "The full dashboard: all 38 tools, live. New to Bitcoin? The other tab is the gentle on-ramp.";
     if (basics && hero && home){
       if (m === "new") hero.parentNode.insertBefore(basics, hero.nextSibling);
       else home.parentNode.insertBefore(basics, home);

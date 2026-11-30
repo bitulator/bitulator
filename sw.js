@@ -1,7 +1,10 @@
 // Bitulator service worker — network-first so the page is never stale,
 // with a cache fallback so the app still opens offline.
-const CACHE = 'bitulator-v1';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE = 'bitulator-v2';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
+  './sats-converter.html', './fee-calculator.html', './dca-calculator.html', './halving-countdown.html',
+  './fear-and-greed.html', './purchasing-power.html', './my-stack.html', './on-this-day.html',
+  './bitcoin-chart.html', './bitcoin-guide.html'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
