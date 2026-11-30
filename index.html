@@ -282,6 +282,10 @@
     border:1px solid var(--line-soft);border-radius:10px;overflow:hidden;
   }
   .yt-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+  .yt-facade{position:absolute;inset:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#000;color:#fff;border:0;cursor:pointer;padding:16px;text-align:center}
+  .yt-facade-play{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--accent,#fde047);color:#111;font-size:24px;padding-left:4px}
+  .yt-facade-text{display:flex;flex-direction:column;gap:4px;font-size:.92rem;color:#cbd5e1}
+  .yt-facade-text strong{color:#fff;font-size:1.05rem}
   .yt-channels{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
   .yt-ch{
     border:1px solid var(--line);background:var(--bg2);color:var(--ink);
@@ -435,7 +439,7 @@
   .bbg-dot.on::after{background:var(--accent)}
 
   /* ---------- Side rail (desktop) + back-to-top ---------- */
-  section.group,.donate-zone{scroll-margin-top:76px}
+  section.group,.donate-zone{scroll-margin-top:calc(var(--glance-h,76px) + 12px)}
   .side-rail{
     display:none;position:fixed;z-index:55;
     left:max(10px,calc((100vw - 1100px)/2 - 164px));
@@ -1034,7 +1038,7 @@
               <option value="2015">2015</option><option value="2017">2017</option>
               <option value="2019">2019</option><option value="2020" selected>2020</option>
               <option value="2021">2021</option><option value="2022">2022</option>
-              <option value="2023">2023</option><option value="2024">2024</option>
+              <option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option>
             </select></div>
           <div class="out"><div class="big" id="hundo-out">—</div><div class="note" id="hundo-sub">Loading price history…</div></div>
           <p class="note" id="hundo-note">Year-start prices: blockchain.info / Coinbase.</p>
@@ -1050,7 +1054,7 @@
                 <option value="2011">2011</option><option value="2012">2012</option><option value="2013">2013</option><option value="2014">2014</option>
                 <option value="2015">2015</option><option value="2016">2016</option><option value="2017">2017</option><option value="2018">2018</option>
                 <option value="2019">2019</option><option value="2020" selected>2020</option><option value="2021">2021</option><option value="2022">2022</option>
-                <option value="2023">2023</option><option value="2024">2024</option>
+                <option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option>
               </select></div>
             <div class="field"><label for="pp-amt">Amount ($)</label><input type="number" id="pp-amt" value="100" min="0" step="any" inputmode="decimal"></div>
           </div>
@@ -1143,7 +1147,11 @@
         <div class="card-top"><div class="t"><h3>Bitcoin-only YouTube</h3><p class="sub">Pick a channel — its latest videos play right here.</p></div><button class="share-btn" type="button" aria-label="Share Bitcoin-only YouTube" title="Share Bitcoin-only YouTube" data-share-btn><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-feedback" aria-hidden="true">Link copied</span></button><button class="star" type="button" aria-label="Star Bitcoin-only YouTube" aria-pressed="false">★</button></div>
         <div class="body">
           <div class="yt-frame">
-            <iframe id="yt-player" src="https://www.youtube-nocookie.com/embed/videoseries?list=UULVVfMv5xEfrafk1rSthJ0t9g" title="Bitcoin-only YouTube player" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>
+            <iframe id="yt-player" title="Bitcoin-only YouTube player" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>
+            <button class="yt-facade" id="yt-facade" type="button" aria-label="Load and play the Bitcoin-only YouTube player">
+              <span class="yt-facade-play" aria-hidden="true">&#9654;</span>
+              <span class="yt-facade-text"><strong id="yt-facade-name">Pleb Underground</strong><span>Tap to load the player &mdash; nothing is sent to YouTube until you do.</span></span>
+            </button>
           </div>
           <div class="yt-channels" id="yt-channels" role="group" aria-label="Choose a channel"></div>
           <p class="yt-cap" id="yt-cap" aria-live="polite"></p>
@@ -1535,7 +1543,7 @@
 
   <footer>
     <p class="footer-credit">Made by <a href="https://x.com/countbitcoin" target="_blank" rel="noopener">Unit of A Count</a> w/ ❤️</p>
-    <p class="footer-updated">Last updated November 29, 2026 · v2.10</p>
+    <p class="footer-updated">Last updated November 30, 2026 · v2.11</p>
     <div class="footer-socials" aria-label="Bitulator on social media">
       <a href="https://github.com/bitulator/bitulator" target="_blank" rel="noopener" aria-label="Bitulator on GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fde047" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.97.72 2.19.72 1.21v3.13c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
       <a href="https://x.com/Bitulatorxyz" target="_blank" rel="noopener" aria-label="Bitulator on X" title="X"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fde047" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg></a>
@@ -2103,7 +2111,7 @@
   })();
 
   /* ---------- Purchasing power (BLS CPI-U, embedded — no CPI API) ---------- */
-  var CPI_U = { "2011":224.939, "2012":229.594, "2013":232.957, "2014":236.736, "2015":237.017, "2016":240.007, "2017":245.120, "2018":251.107, "2019":255.657, "2020":258.811, "2021":270.970, "2022":292.655, "2023":304.702, "2024":313.689 };
+  var CPI_U = { "2011":224.939, "2012":229.594, "2013":232.957, "2014":236.736, "2015":237.017, "2016":240.007, "2017":245.120, "2018":251.107, "2019":255.657, "2020":258.811, "2021":270.970, "2022":292.655, "2023":304.702, "2024":313.689, "2025":321.943 };
   var CPI_TODAY = 337.511; // Oct 2026, latest published
   function renderPurchasingPower(){
     var yEl = $("pp-year"); if (!yEl) return;
@@ -2372,7 +2380,17 @@
   function drawChart(idx){
     var cv = $("chart"); if (!cv || !chartData.length) return;
     var ctx = cv.getContext("2d");
-    var W = cv.width, H = cv.height, pad = 10;
+    // Size the drawing buffer to the displayed size x pixel ratio, so the
+    // chart stays sharp and undistorted at any width or zoom (the buffer
+    // used to be a fixed 640x300 stretched by CSS).
+    var dpr = window.devicePixelRatio || 1;
+    var cssW = cv.clientWidth, cssH = cv.clientHeight;
+    if (cssW > 0 && cssH > 0){
+      var bw = Math.round(cssW * dpr), bh = Math.round(cssH * dpr);
+      if (cv.width !== bw || cv.height !== bh){ cv.width = bw; cv.height = bh; }
+    }
+    var LW = cssW > 0 ? cv.width / cssW : 1;
+    var W = cv.width, H = cv.height, pad = 10 * LW;
     ctx.clearRect(0,0,W,H);
     var min = Infinity, max = -Infinity, i, d;
     for (i=0;i<chartData.length;i++){
@@ -2392,22 +2410,22 @@
       if (!started){ ctx.moveTo(X(i),Y(d.ma)); started = true; firstMaX = X(i); }
       else ctx.lineTo(X(i),Y(d.ma));
     }
-    if (started){ ctx.strokeStyle = "#fb923c"; ctx.lineWidth = 1.8; ctx.stroke(); }
+    if (started){ ctx.strokeStyle = "#fb923c"; ctx.lineWidth = 1.8 * LW; ctx.stroke(); }
     ctx.beginPath();
     for (i=0;i<chartData.length;i++){ d=chartData[i]; if(i===0) ctx.moveTo(X(i),Y(d.p)); else ctx.lineTo(X(i),Y(d.p)); }
-    ctx.strokeStyle = "#fde047"; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.strokeStyle = "#fde047"; ctx.lineWidth = 2.5 * LW; ctx.stroke();
     ctx.lineTo(X(chartData.length-1), H-pad); ctx.lineTo(X(0), H-pad); ctx.closePath();
     ctx.fillStyle = "rgba(253,224,71,.10)"; ctx.fill();
     // scrub marker
     var j = Math.max(0, Math.min(chartData.length-1, idx));
     if (isFinite(chartData[j].ma)){
-      ctx.beginPath(); ctx.arc(X(j), Y(chartData[j].ma), 4.5, 0, Math.PI*2);
+      ctx.beginPath(); ctx.arc(X(j), Y(chartData[j].ma), 4.5 * LW, 0, Math.PI*2);
       ctx.fillStyle = "#fb923c"; ctx.fill();
-      ctx.strokeStyle = "#0a1128"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.strokeStyle = "#0a1128"; ctx.lineWidth = 2 * LW; ctx.stroke();
     }
-    ctx.beginPath(); ctx.arc(X(j), Y(chartData[j].p), 6, 0, Math.PI*2);
+    ctx.beginPath(); ctx.arc(X(j), Y(chartData[j].p), 6 * LW, 0, Math.PI*2);
     ctx.fillStyle = "#fde047"; ctx.fill();
-    ctx.strokeStyle = "#0a1128"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.strokeStyle = "#0a1128"; ctx.lineWidth = 2 * LW; ctx.stroke();
     $("chart-out").textContent = fmtUSD(chartData[j].p);
     $("chart-sub").textContent = fmtPointWhen(chartData[j].t) + (chartLive ? " · live " + RANGES[chartRange].granLabel : " · sample series") +
       (isFinite(chartData[j].ma) ? " · 200W MA " + fmtUSD(chartData[j].ma) : "");
@@ -2489,6 +2507,15 @@
     b.addEventListener("click", function(){ loadChartRange(b.getAttribute("data-range")); });
   });
   $("chart-scrub").addEventListener("input", function(){ drawChart(parseInt(this.value,10)); });
+    var chartResizeT = null;
+    window.addEventListener("resize", function(){
+      if (!chartData.length) return;
+      if (chartResizeT) clearTimeout(chartResizeT);
+      chartResizeT = setTimeout(function(){
+        var cur = parseInt($("chart-scrub").value, 10);
+        drawChart(isFinite(cur) ? cur : chartData.length - 1);
+      }, 150);
+    });
   chartData = sampleSeriesFor("3M");
   setChartBadge();
   drawChart(chartData.length - 1);
@@ -2828,11 +2855,22 @@
   (function(){
     var frame = $("yt-player"), box = $("yt-channels"), cap = $("yt-cap");
     if (!frame || !box || !cap) return;
+    var activated = false, current = 0;
+    function activate(i){
+      current = i;
+      if (!activated){
+        activated = true;
+        var f = $("yt-facade"); if (f) f.style.display = "none";
+      }
+      frame.src = "https://www.youtube-nocookie.com/embed/videoseries?list=" + YT_CHANNELS[i].list;
+    }
     function select(i, load){
       var c = YT_CHANNELS[i];
+      current = i;
+      var fn = $("yt-facade-name"); if (fn && !activated) fn.textContent = c.name;
       for (var j=0; j<box.children.length; j++)
         box.children[j].setAttribute("aria-pressed", j===i ? "true" : "false");
-      if (load) frame.src = "https://www.youtube-nocookie.com/embed/videoseries?list=" + c.list;
+      if (load) activate(i);
       cap.innerHTML = "";
       var strong = document.createElement("strong");
       strong.textContent = c.name;
@@ -2852,16 +2890,38 @@
       box.appendChild(b);
     });
     select(0, false);
+    var fac = $("yt-facade");
+    if (fac) fac.addEventListener("click", function(){ activate(current); });
   })();
 
   /* ---------- Live data ---------- */
+  var jsonCache = {};
   function getJSON(url){
+    // Consolidate the mempool.space / Blockstream calls: every card and the
+    // glance bar share one fetch per endpoint per minute, and simultaneous
+    // requests for the same endpoint share a single in-flight fetch.
+    var shared = url.indexOf("mempool.space") >= 0 || url.indexOf("blockstream.info") >= 0;
+    if (shared){
+      var hit = jsonCache[url];
+      if (hit && (Date.now() - hit.t) < 60000) return hit.p;
+      var p = fetch(url).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); });
+      jsonCache[url] = { t: Date.now(), p: p };
+      p.catch(function(){ if (jsonCache[url] && jsonCache[url].p === p) delete jsonCache[url]; });
+      return p;
+    }
     return fetch(url).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); });
   }
   function markLive(){
     badge("price", S.live.price); badge("change", S.live.change);
     badge("fee", S.live.fee); badge("fng", S.live.fng); badge("height", S.live.height);
   }
+  function fitGlance(){
+    var g = document.querySelector(".glance");
+    if (g) document.documentElement.style.setProperty("--glance-h", g.offsetHeight + "px");
+  }
+  window.addEventListener("resize", fitGlance);
+  fitGlance();
+  setTimeout(fitGlance, 400); setTimeout(fitGlance, 2000); setTimeout(fitGlance, 5000);
   renderAll(); applySearch(); markLive();
 
   function refreshSpotPrice(){
