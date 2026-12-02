@@ -73,10 +73,24 @@ All data comes from free public APIs, fetched directly by the browser — no API
 
 No analytics, no cookies set by the calculator, no accounts. The only thing stored is your card layout, in your own browser's local storage.
 
+## Donations
+
+Bitulator is free. If it saved you some sats math, you can send a few back:
+
+**⚡ Lightning** — `bitulator@rizful.com`
+
+![Lightning donation QR code](assets/donate-lightning.png)
+
+Scan it and pick any amount in your wallet — it's a static code that never changes.
+
+**On-chain** — `bc1qs6n4grwrte255ff7099l8maqkgd9cu4tgl87dd`
+
+![On-chain donation QR code](assets/donate-onchain.png)
+
 ## License
 
 MIT — see `LICENSE`. Use it, fork it, learn from it.
 
 ---
 
-By **[Unit of A Count](https://x.com/countbitcoin)** · Donations: [coinos.io/bitulator](https://coinos.io/bitulator/receive)
+By **[Unit of A Count](https://x.com/countbitcoin)**
