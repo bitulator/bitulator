@@ -83,10 +83,6 @@ Bitulator is free. If it saved you some sats math, you can send a few back:
 
 Scan it and pick any amount in your wallet — it's a static code that never changes.
 
-**On-chain** — `bc1qs6n4grwrte255ff7099l8maqkgd9cu4tgl87dd`
-
-![On-chain donation QR code](assets/donate-onchain.png)
-
 ## License
 
 MIT — see `LICENSE`. Use it, fork it, learn from it.
