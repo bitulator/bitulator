@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Bitulator User Guide</title>
+    <style>
+      :root {
+        --bg: #0a1027;
+        --bg-deep: #070d20;
+        --panel: #131f45;
+        --panel-2: #0e1734;
+        --panel-3: #182657;
+        --line: #26336a;
+        --line-soft: #1d2952;
+        --ink: #f2f5fd;
+        --body: #c6d0e8;
+        --muted: #8d9cc4;
+        --yellow: #ffd93b;
+        --yellow-ink: #131313;
+        --green: #4ade80;
+        --red: #ff6b6b;
+        --radius: 14px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--body);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--yellow); }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 72px; }
+
+      /* ---------- Sticky section nav ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 50;
+        background: rgba(10, 16, 39, .92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line-soft);
+      }
+      .topbar-in {
+        max-width: 1060px; margin: 0 auto; padding: 10px 20px;
+        display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      }
+      .brand { display: flex; align-items: center; gap: 9px; color: var(--ink); font-weight: 800; font-size: 18px; text-decoration: none; white-space: nowrap; }
+      .brand .coin {
+        width: 28px; height: 28px; border-radius: 50%;
+        background: var(--yellow); color: #7a5b00;
+        display: inline-flex; align-items: center; justify-content: center;
+        font-weight: 900; font-size: 16px; flex: none;
+      }
+      .topnav { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; }
+      .topnav a {
+        color: var(--body); text-decoration: none; font-size: 14.5px; font-weight: 600;
+        padding: 8px 11px; border-radius: 999px; min-height: 36px; display: inline-flex; align-items: center;
+      }
+      .topnav a:hover { background: var(--panel-3); color: var(--ink); }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 52px 0 8px; }
+      .hero h1 {
+        color: var(--ink); font-size: clamp(38px, 6vw, 58px); line-height: 1.08;
+        margin: 0 0 16px; font-weight: 800; letter-spacing: -0.5px; max-width: 640px;
+      }
+      .hero p.lede { font-size: 19px; color: var(--body); max-width: 560px; margin: 0 0 26px; }
+      .privacy-pill {
+        display: inline-block; border: 1px solid var(--line); border-radius: 999px;
+        padding: 8px 16px; font-size: 14.5px; color: var(--body); margin-bottom: 26px;
+        background: var(--panel-2);
+      }
+      .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+      .btn-yellow {
+        background: var(--yellow); color: var(--yellow-ink); font-weight: 700; font-size: 16px;
+        border: none; border-radius: 999px; padding: 12px 24px; cursor: pointer;
+        text-decoration: none; display: inline-flex; align-items: center; min-height: 48px;
+        box-shadow: 0 0 18px rgba(255, 217, 59, .35);
+      }
+      .btn-ghost {
+        background: var(--panel); color: var(--ink); font-weight: 600; font-size: 16px;
+        border: 1px solid var(--line); border-radius: 999px; padding: 12px 22px;
+        text-decoration: none; display: inline-flex; align-items: center; min-height: 48px;
+      }
+
+      /* ---------- Search ---------- */
+      .finder {
+        margin: 34px 0 6px; background: var(--panel); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 18px 20px;
+      }
+      .finder label { display: block; color: var(--ink); font-weight: 700; margin-bottom: 8px; font-size: 16px; }
+      .finder input {
+        width: 100%; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px;
+        color: var(--ink); font-size: 17px; padding: 12px 14px; min-height: 48px;
+      }
+      .finder input::placeholder { color: var(--muted); }
+      .finder .count { font-size: 14px; color: var(--muted); margin-top: 8px; min-height: 20px; }
+
+      /* ---------- Sections ---------- */
+      section { scroll-margin-top: 76px; }
+      .sec-head { margin: 52px 0 6px; border-bottom: 1px solid var(--line-soft); padding-bottom: 10px; }
+      .sec-head h2 { color: var(--ink); font-size: 27px; margin: 0; font-weight: 800; display: inline; }
+      .sec-head .tag { color: var(--muted); font-size: 16px; margin-left: 10px; }
+      .sec-note { color: var(--body); max-width: 720px; margin: 14px 0 20px; }
+      .sec-tools { margin: 0 0 16px; }
+      .mini-btn {
+        background: var(--panel); color: var(--body); border: 1px solid var(--line);
+        border-radius: 999px; padding: 8px 16px; font-size: 14.5px; font-weight: 600; cursor: pointer; min-height: 38px;
+      }
+      .mini-btn:hover { color: var(--ink); background: var(--panel-3); }
+
+      /* ---------- Guide cards ---------- */
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+      .gcard {
+        background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+        overflow: hidden;
+      }
+      .gcard > summary {
+        list-style: none; cursor: pointer; padding: 16px 18px; min-height: 48px;
+        display: block; position: relative;
+      }
+      .gcard > summary::-webkit-details-marker { display: none; }
+      .gcard > summary:hover { background: var(--panel-3); }
+      .gcard .num {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-width: 26px; height: 26px; border-radius: 50%; padding: 0 6px;
+        background: var(--panel-3); border: 1px solid var(--line);
+        color: var(--yellow); font-size: 13.5px; font-weight: 800; margin-right: 9px; vertical-align: 2px;
+      }
+      .gcard h3 { display: inline; color: var(--ink); font-size: 18px; font-weight: 700; margin: 0; }
+      .gcard .one { display: block; color: var(--muted); font-size: 15px; margin-top: 5px; padding-right: 26px; }
+      .gcard .chev {
+        position: absolute; right: 16px; top: 18px; color: var(--muted); font-size: 15px;
+        transition: transform .18s ease;
+      }
+      .gcard[open ] .chev { transform: rotate(180deg); }
+      .gcard .body { padding: 4px 18px 18px; border-top: 1px solid var(--line-soft); }
+      .gcard .row { margin-top: 12px; }
+      .gcard .row b {
+        display: block; color: var(--yellow); font-size: 13px; font-weight: 800;
+        letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2px;
+      }
+      .gcard .row p { margin: 0; }
+      .gcard .row.warn b { color: var(--red); }
+      .gcard.hidden { display: none; }
+
+      /* ---------- Getting started ---------- */
+      .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+      .step {
+        background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px;
+      }
+      .step .n {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 30px; height: 30px; border-radius: 50%;
+        background: var(--yellow); color: var(--yellow-ink); font-weight: 800; font-size: 16px; margin-bottom: 10px;
+      }
+      .step h3 { color: var(--ink); margin: 0 0 6px; font-size: 18px; }
+      .step p { margin: 0; }
+      .step p + p { margin-top: 8px; }
+      .callout {
+        background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px 20px; margin-top: 16px;
+      }
+      .callout h3 { color: var(--ink); margin: 0 0 8px; font-size: 18px; }
+      .callout p { margin: 0; }
+      .callout ol, .callout ul { margin: 8px 0 0; padding-left: 22px; }
+      .callout li { margin: 4px 0; }
+      .mode-pills { display: inline-flex; background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px; gap: 4px; margin: 4px 0 10px; }
+      .mode-pills span { padding: 8px 18px; border-radius: 999px; font-weight: 700; font-size: 15px; color: var(--body); }
+      .mode-pills span.on { background: var(--yellow); color: var(--yellow-ink); }
+
+      /* ---------- Glossary / safety / FAQ ---------- */
+      .gloss { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin-top: 16px;
+        background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 20px; }
+      .gloss div { padding: 12px 0; border-bottom: 1px solid var(--line-soft); }
+      .gloss div:nth-last-child(-n+2) { border-bottom: none; }
+      .gloss dt { color: var(--ink); font-weight: 700; margin-bottom: 2px; }
+      .gloss dd { margin: 0; }
+      .rules { counter-reset: rule; margin-top: 16px; display: grid; gap: 10px; padding: 0; }
+      .rules li {
+        list-style: none; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 14px 18px 14px 58px; position: relative; margin: 0;
+      }
+      .rules li::before {
+        counter-increment: rule; content: counter(rule);
+        position: absolute; left: 16px; top: 13px;
+        width: 28px; height: 28px; border-radius: 50%;
+        background: var(--yellow); color: var(--yellow-ink);
+        display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px;
+      }
+      .faq { display: grid; gap: 12px; margin-top: 16px; }
+      .faq details { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+      .faq summary { cursor: pointer; padding: 15px 18px; color: var(--ink); font-weight: 700; list-style: none; min-height: 48px; }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq details p { margin: 0; padding: 0 18px 16px; }
+
+      /* ---------- Quick reference ---------- */
+      .ref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; align-items: start; }
+      .ref-box { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px 10px; }
+      .ref-box h3 { color: var(--yellow); margin: 0 0 8px; font-size: 16px; }
+      .ref-box ul { margin: 0; padding: 0; list-style: none; }
+      .ref-box li { padding: 7px 0; border-bottom: 1px solid var(--line-soft); font-size: 15.5px; }
+      .ref-box li:last-child { border-bottom: none; }
+      .ref-box li b { color: var(--ink); font-weight: 700; }
+      .ref-box li span { color: var(--muted); display: block; font-size: 14.5px; }
+
+      footer { margin-top: 60px; border-top: 1px solid var(--line-soft); padding-top: 22px; text-align: center; color: var(--muted); font-size: 15px; }
+      footer .fine { font-size: 14px; margin-top: 6px; }
+      #toTop {
+        position: fixed; right: 18px; bottom: 18px; z-index: 60;
+        width: 48px; height: 48px; border-radius: 50%; border: none; cursor: pointer;
+        background: var(--yellow); color: var(--yellow-ink); font-size: 20px; font-weight: 800;
+        box-shadow: 0 0 16px rgba(255, 217, 59, .4); display: none;
+      }
+
+      @media (max-width: 760px) {
+        .grid, .steps, .gloss, .ref-grid { grid-template-columns: 1fr; }
+        .gloss div:nth-last-child(-n+2) { border-bottom: 1px solid var(--line-soft); }
+        .gloss div:last-child { border-bottom: none; }
+        .hero { padding-top: 36px; }
+        .topnav { margin-left: 0; }
+        body { font-size: 16px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .gcard .chev { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="topbar-in">
+        <a class="brand" href="https://bitulator.xyz"><span class="coin">&#8383;</span>Bitulator</a>
+        <nav class="topnav" aria-label="Guide sections">
+          <a href="#start">Getting started</a>
+          <a href="#market">Market</a>
+          <a href="#network">Network</a>
+          <a href="#convert">Convert</a>
+          <a href="#plan">Plan</a>
+          <a href="#learn">Learn</a>
+          <a href="#glossary">Glossary</a>
+          <a href="#reference">All 42 cards</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <header class="hero">
+        <h1>The Bitulator user guide.</h1>
+        <p class="lede">How to use and understand Bitulator and all 42 of its cards &mdash; what each one shows, how to use it, how to read it, and what to watch out for. In plain English.</p>
+        <div>
+          <span class="privacy-pill">Private by design &mdash; no accounts, no sign-ups, and nothing you type into any tool ever leaves your browser.</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn-yellow" href="https://bitulator.xyz">Open Bitulator</a>
+          <a class="btn-ghost" href="#start">Start the guide</a>
+        </div>
+      </header>
+
+      <div class="finder">
+        <label for="find">Find a card</label>
+        <input id="find" type="search" placeholder="Try &ldquo;fees&rdquo;, &ldquo;DCA&rdquo;, &ldquo;halving&rdquo;, &ldquo;scam&rdquo;&hellip;" autocomplete="off" />
+        <div class="count" id="findCount" aria-live="polite"></div>
+      </div>
+
+      <!-- ================= GETTING STARTED ================= -->
+      <section id="start">
+        <div class="sec-head"><h2>Getting started</h2><span class="tag">Make the page yours in five minutes.</span></div>
+        <p class="sec-note">Bitulator is one page: a converter at the top, a row for the cards you star, then six sections of cards &mdash; Market right now, Network, Convert &amp; calculate, Plan your stack, and Learn &amp; watch, plus the beginner&rsquo;s guide. Six habits unlock all of it.</p>
+
+        <div class="steps">
+          <div class="step">
+            <span class="n">1</span>
+            <h3>Pick your mode: New here or Pro</h3>
+            <div class="mode-pills" aria-hidden="true"><span class="on">New here?</span><span>I know what I&rsquo;m doing</span></div>
+            <p><strong>New here</strong> is the friendly front door &mdash; the converter and the beginner&rsquo;s guide up front. <strong>Pro</strong> (the &ldquo;I know what I&rsquo;m doing&rdquo; side) opens the full dashboard with all 42 cards. Switch any time; nothing you saved is lost by switching.</p>
+          </div>
+          <div class="step">
+            <span class="n">2</span>
+            <h3>Use the hero converter first</h3>
+            <p>The converter at the very top is the fastest tool on the site. Type an amount, pick the unit &mdash; USD, SAT, or BTC &mdash; and read the converted values instantly at the live price. It is the quickest way to answer &ldquo;how many sats is that?&rdquo; The quick buttons ($10, $50, $100, $1,000) fill in common amounts with one tap.</p>
+          </div>
+          <div class="step">
+            <span class="n">3</span>
+            <h3>Star the cards you use</h3>
+            <p>Every card has a star in its header. Star a card and it appears in the <strong>Your tools</strong> row near the top &mdash; the ones you starred, one tap away. Star the three or four cards you check daily and you will rarely need to scroll the whole page.</p>
+          </div>
+          <div class="step">
+            <span class="n">4</span>
+            <h3>Expand a card to see it properly</h3>
+            <p>Every non-wide card has an expand button in its header. Tap it and the card stretches across the full row &mdash; and the page glides it up to the top of the screen, tucked just under the top bar, so the whole expanded card is in view with no scrolling on your part. Tap again to collapse it back.</p>
+          </div>
+          <div class="step">
+            <span class="n">5</span>
+            <h3>Open a single tool on its own page</h3>
+            <p>Ten of the tools also live on their own URLs. A card opened from a shared link or its own page starts expanded, so the person you sent it to lands right on the tool, ready to use. Bookmark the page of a tool you use every day.</p>
+          </div>
+          <div class="step">
+            <span class="n">6</span>
+            <h3>Know where your data lives</h3>
+            <p>My Stack buys, tax-lot sales, the inheritance checklist, your starred cards, and your mode choice are saved <strong>only in your browser, on your device</strong>. Nothing is uploaded. The flip side: clearing your browser data erases that saved work &mdash; so back up My Stack with its CSV export / import and backup / restore controls before you clear anything or switch devices.</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <h3>A good first session (5 minutes)</h3>
+          <ol>
+            <li>Convert $20 in the hero converter.</li>
+            <li>Read slides 1&ndash;3 of the Bitcoin basics guide (card 42).</li>
+            <li>Star the Fee calculator and the Live BTC chart.</li>
+            <li>Add your first buy to My Stack &mdash; or just look at how it works with the pre-filled live price.</li>
+          </ol>
+        </div>
+
+        <div class="callout">
+          <h3>Words you will see everywhere</h3>
+          <p><strong>BTC</strong> &mdash; bitcoin, the whole coin. <strong>Sats (satoshis)</strong> &mdash; the small pieces: 1 BTC = 100,000,000 sats. <strong>Stack</strong> &mdash; the bitcoin you own, added up. <strong>ATH</strong> &mdash; all-time high price. <strong>On-chain</strong> &mdash; a payment settled on the blockchain itself. <strong>Lightning</strong> &mdash; Bitcoin&rsquo;s fast lane for small payments. Full definitions are in the <a href="#glossary">glossary</a>.</p>
+          <p style="margin-top:10px">One rule to remember: Bitulator&rsquo;s projections are <strong>sample math, not predictions</strong>, and its tax worksheet is <strong>not tax advice</strong>. The site says so on the cards themselves &mdash; this guide repeats it wherever it matters.</p>
+        </div>
+      </section>
+
+      <!-- ================= MARKET ================= -->
+      <section id="market">
+        <div class="sec-head"><h2>Market right now</h2><span class="tag">Price, mood, and momentum at a glance.</span></div>
+        <p class="sec-note">These eight cards answer what the price is doing and how the market feels. None of them is a buy or sell signal &mdash; they describe where things stand. Read them well: check the chart for direction, Fear &amp; Greed for mood, and the Mayer Multiple for price versus its own average &mdash; then stop. Three cards agreeing still does not turn mood into a forecast.</p>
+        <div class="sec-tools"><button class="mini-btn" data-toggle-section type="button">Expand all in this section</button></div>
+        <div class="grid">
+          <details class="gcard" data-search="live btc chart price graph 200-week moving average orange line">
+            <summary><span class="num">1</span><h3>Live BTC chart</h3><span class="one">Three months of price against the long-run trend line.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>What it shows</b><p>The last 3 months of price, with the orange 200-week moving average line &mdash; a very long-run trend line.</p></div>
+              <div class="row"><b>How to use it</b><p>Scrub the timeline with your thumb or pointer to read the price on a past day.</p></div>
+              <div class="row"><b>How to read it</b><p>Price above the orange line has been the long-run norm; River Research notes price has spent only 8.4% of its life below that line.</p></div>
+              <div class="row warn"><b>Watch out</b><p>Three months is a short window &mdash; don&rsquo;t judge a long-term holding by it alone.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="fear greed index sentiment mood score">
+            <summary><span class="num">2</span><h3>Fear &amp; Greed</h3><span class="one">How the market feels today, scored 0&ndash;100.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>What it shows</b><p>A single score for the crowd&rsquo;s mood today.</p></div>
+              <div class="row"><b>How to read it</b><p>0 = extreme fear, 100 = extreme greed. The site&rsquo;s own words: &ldquo;A mood ring, not a signal.&rdquo; Use it to understand the crowd&rsquo;s mood, not to time a purchase.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="mayer multiple all-time high ath 200-day average">
+            <summary><span class="num">3</span><h3>Mayer Multiple &amp; all-time high</h3><span class="one">Price measured against its own 200-day average and its peak.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>What it shows</b><p>Today&rsquo;s price divided by its 200-day average, plus the 200-day average itself, the all-time high, and how far below it price sits.</p></div>
+              <div class="row"><b>How to read it</b><p>Above 2.4 has historically meant &ldquo;frothy&rdquo;; below 1, &ldquo;cheap&rdquo; &mdash; price is under its own 200-day average. It compares Bitcoin only to itself, never to other assets.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="on this day history price years ago anniversary">
+            <summary><span class="num">4</span><h3>On this day</h3><span class="one">Bitcoin&rsquo;s price on this date 1, 2, and 4 years ago.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>What it shows</b><p>The price on this calendar date in past years, side by side with today.</p></div>
+              <div class="row"><b>How to read it</b><p>A patience card &mdash; it shows how much a few years have mattered in the past. The source is the Coinbase daily history, using the nearest trading day when the exact date has no close.</p></div>
+              <div class="row warn"><b>Watch out</b><p>Past years do not promise the next one.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="drawdown from ath peak drop percent below high">
+            <summary><span class="num">5</span><h3>Drawdown from ATH</h3><span class="one">How far below the all-time high price sits right now.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>What it shows</b><p>The percentage below the peak, the ATH price and date, and the days since the ATH. The bar fills with the depth of the drop.</p></div>
+              <div class="row"><b>How to read it</b><p>A deep drawdown means price is well off its peak; it says nothing about when, or whether, it returns there. ATH figures come from Coinbase daily highs since 2015.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="bitcoin market cap gold share crypto dominance size">
+            <summary><span class="num">6</span><h3>Bitcoin market cap</h3><span class="one">Every bitcoin in existence, priced &mdash; and sized against gold.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>What it shows</b><p>Bitcoin&rsquo;s total market value, plus its share of gold&rsquo;s value and its share of all crypto.</p></div>
+              <div class="row"><b>How to read it</b><p>Market cap is price times supply. The gold share is the useful context: it shows Bitcoin&rsquo;s size next to the asset it is most often compared with.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="stacker news feed posts community headlines territory">
+            <summary><span class="num">7</span><h3>Stacker News Feed</h3><span class="one">Top posts from the Stacker News ~bitcoin territory, live.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>How to use it</b><p>Tap a headline to read it on Stacker News.</p></div>
+              <div class="row"><b>How to read it</b><p>This feed carries the ~bitcoin territory as-is, with no keyword filter &mdash; it is community discussion, not edited news.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="bitcoin macro news coindesk cointelegraph decrypt headlines filtered">
+            <summary><span class="num">8</span><h3>Bitcoin Macro News</h3><span class="one">Bitcoin-only headlines from CoinDesk, Cointelegraph, and Decrypt.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>How to use it</b><p>Tap a headline to read the story.</p></div>
+              <div class="row"><b>How to read it</b><p>Unlike the Stacker feed, this card is keyword-filtered to Bitcoin stories only &mdash; no altcoin news. On a quiet day you may see fewer headlines; that is by design.</p></div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ================= NETWORK ================= -->
+      <section id="network">
+        <div class="sec-head"><h2>Network</h2><span class="tag">The machine underneath, in plain numbers.</span></div>
+        <p class="sec-note">These eight cards describe Bitcoin itself, not its price &mdash; the computing power securing it, the blocks carrying payments, and the countdowns built into its rules.</p>
+        <div class="sec-tools"><button class="mini-btn" data-toggle-section type="button">Expand all in this section</button></div>
+        <div class="grid">
+          <details class="gcard" data-search="bitcoin network hashrate mempool backlog block time stats">
+            <summary><span class="num">9</span><h3>Bitcoin network</h3><span class="one">Hashrate, waiting payments, and block time at a glance.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>What it shows</b><p>Hashrate (the computing power securing the network), the mempool backlog (payments waiting), and average block time.</p></div>
+              <div class="row"><b>How to read it</b><p>A growing backlog usually means fees are about to rise; block time near 10 minutes is normal.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="latest blocks chain newest block ten minutes">
+            <summary><span class="num">10</span><h3>Latest blocks</h3><span class="one">Fresh blocks from the chain, newest first.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>What it shows</b><p>The most recent blocks, as they land &mdash; one new block arrives roughly every 10 minutes.</p></div>
+              <div class="row"><b>How to use it</b><p>If you just sent an on-chain payment, watching a new block land is watching the network confirm payments like yours.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="difficulty adjustment countdown retarget 2016 blocks estimate">
+            <summary><span class="num">11</span><h3>Difficulty Adjustment Countdown</h3><span class="one">When mining difficulty next re-tunes itself.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>What it shows</b><p>Blocks remaining until the next difficulty adjustment, the projected change, and roughly when it happens. Live from mempool.space.</p></div>
+              <div class="row"><b>How to read it</b><p>Difficulty adjusts so blocks keep averaging 10 minutes. The estimate moves as blocks arrive faster or slower &mdash; a shifting date is normal, not an error.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="halving countdown block 1050000 reward supply mined date">
+            <summary><span class="num">12</span><h3>Halving Countdown</h3><span class="one">Counting down to block 1,050,000, when new supply halves again.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>What it shows</b><p>Blocks to go, the estimated date and time remaining, supply already mined, and the reward change: 3.125 BTC to 1.5625 BTC per block.</p></div>
+              <div class="row"><b>How to read it</b><p>The halving cuts new supply in half about every four years. The date is estimated from live block height and recent block times, so it drifts &mdash; treat it as &ldquo;around then,&rdquo; never as a fixed appointment.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="bitcoin supply mined left remaining 21 million cap per day">
+            <summary><span class="num">13</span><h3>Bitcoin supply</h3><span class="one">How much bitcoin exists, how much is left, and the daily new supply.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>What it shows</b><p>How much bitcoin has been mined, how much is left to mine, and new BTC per day (about 450 at the current reward). Computed from block height and the halving schedule.</p></div>
+              <div class="row"><b>How to read it</b><p>The hard cap is 21 million, forever. This card is the running proof &mdash; the numbers only ever move in one direction, on schedule.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="lightning network capacity channels nodes fast payments">
+            <summary><span class="num">14</span><h3>Lightning Network</h3><span class="one">The size of Bitcoin&rsquo;s fast lane for small payments.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>What it shows</b><p>Lightning&rsquo;s capacity, channel count, and node count.</p></div>
+              <div class="row"><b>How to read it</b><p>Lightning settles in seconds for a fraction of a cent. Growing capacity means more room for everyday payments.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="address transaction lookup explorer new tab mempool paste txid">
+            <summary><span class="num">15</span><h3>Address &amp; transaction lookup</h3><span class="one">Open any address or payment in the public explorer.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>How to use it</b><p>Paste any Bitcoin address or transaction ID and the card opens the public explorer in a new tab. Nothing is sent anywhere else.</p></div>
+              <div class="row warn"><b>Watch out</b><p>An address is public information &mdash; anyone can look one up. Never paste recovery words here, or anywhere; this box is for addresses and transaction IDs only.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="block explorer search transaction block height hash address on card">
+            <summary><span class="num">16</span><h3>Block Explorer</h3><span class="one">Look up a transaction, block, or address without leaving the page.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>How to use it</b><p>Paste a transaction ID, a block height (for example 840000), a block hash, or any Bitcoin address. Results are live from mempool.space, right on the card.</p></div>
+              <div class="row"><b>Which lookup do I use?</b><p>This one keeps you on Bitulator; card 15 hands you off to the explorer in a new tab. Both read the same public chain.</p></div>
+            </div>
+          </details>
+        </div>
+        <div class="callout">
+          <h3>Confirmations, in plain words</h3>
+          <p>Your payment is &ldquo;pending&rdquo; until it is included in a block. Each block after that adds one confirmation. Pending is normal for on-chain payments &mdash; it means the network is confirming, not that something failed.</p>
+        </div>
+      </section>
+
+      <!-- ================= CONVERT ================= -->
+      <section id="convert">
+        <div class="sec-head"><h2>Convert &amp; calculate</h2><span class="tag">Everyday Bitcoin math, no spreadsheet.</span></div>
+        <p class="sec-note">Six tools for the questions that come up constantly: what things cost in sats, what a send costs in fees, and what your time is worth in bitcoin.</p>
+        <div class="sec-tools"><button class="mini-btn" data-toggle-section type="button">Expand all in this section</button></div>
+        <div class="grid">
+          <details class="gcard" data-search="btc sats calculator convert dollars units full size converter">
+            <summary><span class="num">17</span><h3>BTC/SATs Calculator</h3><span class="one">Flip between BTC, sats, and dollars, all three side by side.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>How to use it</b><p>Type an amount in BTC and read it back in dollars and in sats at the live price. This is the full-size version of the hero converter &mdash; use it when you want all three units side by side.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="fee calculator on-chain send cost vbytes sat/vb alert fast slow">
+            <summary><span class="num">18</span><h3>Fee calculator</h3><span class="one">What an on-chain send costs right now, at three speeds.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>What it shows</b><p>The cost of a send at fast (next block), about half an hour, and about an hour &mdash; for a transaction size you enter in vBytes. 140 vB is about a typical one-input, two-output SegWit send.</p></div>
+              <div class="row"><b>Fee alert</b><p>Set &ldquo;ping me when the fast fee drops to&rdquo; a sat/vB level and the card checks every minute while the page is open. Nothing is sent anywhere &mdash; the alert fires right in your browser.</p></div>
+              <div class="row warn"><b>Watch out</b><p>Close the tab and the checking stops.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="utxo consolidation calculator sweep small coins fees save inputs">
+            <summary><span class="num">19</span><h3>UTXO consolidation calculator</h3><span class="one">What it costs to sweep many small coins into one.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>What it shows</b><p>The cost of consolidating now versus later at a higher fee rate you choose &mdash; and what doing it now saves.</p></div>
+              <div class="row"><b>How to use it</b><p>Enter your number of UTXOs, wallet type, the fee rate now, and a &ldquo;later&rdquo; rate.</p></div>
+              <div class="row"><b>Why it matters</b><p>Every small coin you have ever received costs a fee to spend later. Consolidating while fees are cheap is the oldest money-saver in Bitcoin.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="your hour in sats wage hourly pay work earnings">
+            <summary><span class="num">20</span><h3>Your hour in sats</h3><span class="one">What one hour of your work earns, in sats.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>How to use it</b><p>Enter your hourly wage in dollars and see what one hour of your work earns in sats at the current price.</p></div>
+              <div class="row"><b>How to read it</b><p>A re-framing card &mdash; it makes sats feel real faster than any chart.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="what 1 btc buys cars gold ounces home groceries compare">
+            <summary><span class="num">21</span><h3>What 1 BTC buys</h3><span class="one">One bitcoin in everyday things.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>What it shows</b><p>One bitcoin expressed in new cars, ounces of gold, a median US home, and years of groceries.</p></div>
+              <div class="row warn"><b>Watch out</b><p>The comparison prices are round sample figures, so treat the results as scale, not shopping advice.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="moscow time sats per dollar clock rate">
+            <summary><span class="num">22</span><h3>Moscow Time</h3><span class="one">The price as a clock &mdash; sats per dollar.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>What it shows</b><p>How many sats one dollar buys, written like a time of day.</p></div>
+              <div class="row"><b>How to read it</b><p>Bitcoiners read the sats-per-dollar rate like a clock: when a dollar buys fewer sats, the &ldquo;time&rdquo; gets earlier. Lower time means a stronger Bitcoin against the dollar.</p></div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ================= PLAN ================= -->
+      <section id="plan">
+        <div class="sec-head"><h2>Plan your stack</h2><span class="tag">Small buys, long horizons.</span></div>
+        <p class="sec-note">Eleven cards for tracking, projecting, backtesting, and planning. Use them well by keeping three jobs separate: track reality in My Stack, test the future in the DCA calculator and Withdrawal simulator, and check the past in the DCA backtest, What $100 did, and Historical price. Keep the jobs separate and none of the cards can mislead you.</p>
+        <div class="sec-tools"><button class="mini-btn" data-toggle-section type="button">Expand all in this section</button></div>
+        <div class="grid">
+          <details class="gcard" data-search="my stack track buys portfolio worth cost basis average backup csv export import">
+            <summary><span class="num">23</span><h3>My Stack</h3><span class="one">Your own buys &mdash; what you put in and what it is worth now.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>What it shows</b><p>Totals in BTC and sats, total invested, average cost per BTC, worth now at the live price, gain or loss, progress to a stack goal, and your stack at a what-if price.</p></div>
+              <div class="row"><b>How to use it</b><p>For each buy, enter the date, the price paid per BTC, and the amount spent. Buying today? The price is pre-filled with the live price &mdash; type over it if you paid a different one.</p></div>
+              <div class="row warn"><b>Watch out</b><p>Saved only in this browser, on this device &mdash; no account, no tracking. Clearing browser data erases it, so export a backup (CSV export / import, backup / restore) first.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="tax lot tracker fifo sale gain loss cost basis worksheet irs">
+            <summary><span class="num">24</span><h3>Tax-lot tracker (FIFO)</h3><span class="one">Work out a sale&rsquo;s gain, oldest coins first.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>What it shows</b><p>Record a sale &mdash; date, sale price per BTC, amount sold &mdash; and see total proceeds, cost basis sold, realized gain or loss, and what you are still holding.</p></div>
+              <div class="row"><b>How it works</b><p>It reads your buys from My Stack as the tax lots and sells the oldest coins first (FIFO), the way the IRS defaults it.</p></div>
+              <div class="row warn"><b>Watch out</b><p>Sales are saved only in your browser. The card says it plainly: &ldquo;A worksheet, not tax advice &mdash; your accountant gets the final say.&rdquo;</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="withdrawal simulator spend retire years last drawdown plan">
+            <summary><span class="num">25</span><h3>Withdrawal simulator</h3><span class="one">Test how long a stack lasts at a yearly spend.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>How to use it</b><p>Enter how much BTC you hold, the years to spread withdrawals over, a yearly spend in dollars, and an assumed yearly price growth. Read the verdict, total withdrawn, bitcoin left at the end, and the value of what is left.</p></div>
+              <div class="row warn"><b>Watch out</b><p>Simple sample math at a steady growth rate you choose &mdash; real prices zigzag. The point is the shape of the plan, not a promise.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="dca calculator dollar cost averaging project steady buys growth assumed">
+            <summary><span class="num">26</span><h3>DCA calculator</h3><span class="one">Project steady buys into the future.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>How to use it</b><p>Set a buy amount, how often, the years, and an assumed yearly price growth. Read what you put in, what you would hold, and the projected value.</p></div>
+              <div class="row warn"><b>Watch out</b><p>Buys are modeled at a price growing evenly at your rate. It is sample math, not a prediction &mdash; change the growth rate and watch how much the answer moves.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="dca backtest history real prices lump sum comparison past">
+            <summary><span class="num">27</span><h3>DCA backtest</h3><span class="one">What steady buys would actually have done, on real prices.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>What it shows</b><p>Pick an amount, a frequency, and a starting point in the past. You see what you would have put in, what you would hold, what it is worth today, and the gain &mdash; plus the same money as one lump sum on day one, for comparison.</p></div>
+              <div class="row"><b>How to read it</b><p>This is the honest sibling of card 26: history instead of assumptions.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="stack goal target progress btc amount cost finish">
+            <summary><span class="num">28</span><h3>Stack goal</h3><span class="one">Measure progress toward a BTC target.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>How to use it</b><p>Enter your goal in BTC and what you have. Read your progress, how much is still to stack, and what finishing the goal would cost at today&rsquo;s price.</p></div>
+              <div class="row"><b>Good to know</b><p>Deliberately separate from My Stack, so you can test a target before committing to it.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="my stack at a future price what if slider worth scenario">
+            <summary><span class="num">29</span><h3>My stack at a future price</h3><span class="one">What your stack would be worth at a price you pick.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>How to use it</b><p>Enter your stack in BTC and slide the future price. Read what the stack would be worth at that price.</p></div>
+              <div class="row warn"><b>Watch out</b><p>It answers &ldquo;what if,&rdquo; not &ldquo;when&rdquo; or &ldquo;will it&rdquo; &mdash; any price you pick is a scenario, not a forecast.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="house down payment home price percent bitcoin goal">
+            <summary><span class="num">30</span><h3>House down payment</h3><span class="one">A down payment, measured in bitcoin.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>How to use it</b><p>Enter a home price and a down-payment percentage. Read the down payment in dollars and in bitcoin today.</p></div>
+              <div class="row"><b>How to read it</b><p>It turns an abstract stack into a concrete goal you can picture.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="what 100 did past year hundred dollars worth today history">
+            <summary><span class="num">31</span><h3>What $100 did</h3><span class="one">What $100 of Bitcoin bought in a past year is worth today.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>How to use it</b><p>Pick the year and read the result. Year-start prices come from blockchain.info / Coinbase.</p></div>
+              <div class="row warn"><b>Watch out</b><p>Like On this day, it is a history lesson &mdash; not evidence about the next $100.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="purchasing power inflation dollars cpi bls cash versus bitcoin compare">
+            <summary><span class="num">32</span><h3>Purchasing power</h3><span class="one">The same money in two places: kept in dollars, or put in Bitcoin.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>What it shows</b><p>From a starting year you pick: dollars kept as dollars (what the same basket of goods costs today, using BLS CPI-U inflation figures) versus the same money put in Bitcoin on January 1 of that year (what it is worth today).</p></div>
+              <div class="row"><b>How to read it</b><p>This is the inflation card &mdash; it compares holding cash with holding Bitcoin over the same years, using official price data for both sides.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="historical price year by year start list long arc">
+            <summary><span class="num">33</span><h3>Historical price</h3><span class="one">What one bitcoin cost at each year&rsquo;s start.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>What it shows</b><p>Year-by-year starting prices (blockchain.info / Coinbase), in one list.</p></div>
+              <div class="row"><b>How to use it</b><p>Sanity-check the other history cards against it, or just see the long arc in one place.</p></div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ================= LEARN ================= -->
+      <section id="learn">
+        <div class="sec-head"><h2>Learn &amp; watch</h2><span class="tag">Go deeper, from sources that stick to Bitcoin.</span></div>
+        <p class="sec-note">Nine cards for learning, vetted picks, safety habits, and legacy planning &mdash; Bitcoin only, all the way down.</p>
+        <div class="sec-tools"><button class="mini-btn" data-toggle-section type="button">Expand all in this section</button></div>
+        <div class="grid">
+          <details class="gcard" data-search="bitcoin resources whitepaper lopp nakamoto institute bitcointalk reading list bookmark">
+            <summary><span class="num">34</span><h3>Bitcoin resources</h3><span class="one">The short list worth bookmarking.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>What it shows</b><p>The Bitcoin whitepaper (Satoshi&rsquo;s original 9 pages &mdash; start here), Bitcoin.org, Lopp.net, mempool.space, the Nakamoto Institute, Bitcointalk, River Research, and Bitcoin.Rocks. Each entry says in one line why it earned its place.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="recommended products services picks river strike cash app jade passport seedsigner wallets nodes custody referral">
+            <summary><span class="num">35</span><h3>Bitulator Recommended Products and Services</h3><span class="one">21 Bitcoin-only picks in 8 groups.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>What it shows</b><p>Acquire Bitcoin (River, Strike, Cash App), Shopping &amp; Gift Cards (The Bitcoin Company), Signing Devices (Jade, Passport, SeedSigner, Bitkey), Seed Phrase Security (Microseed), Onchain/Lightning Software Wallets (Sparrow, BlueWallet, Phoenix, Zeus), Personal Bitcoin Node (Start9, Umbrel, myNode), Collaborative Custody (Unchained, Casa), and Private AI (Venice AI, Maple AI, PPQ).</p></div>
+              <div class="row warn"><b>Watch out</b><p>Some entries are referral links and are labeled on the card &mdash; &ldquo;Referral link &mdash; helps run this site, at no cost to you.&rdquo; The picks are a starting shortlist, not a substitute for your own check of any service holding your money.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="river research reports data ownership adoption businesses 200-week">
+            <summary><span class="num">36</span><h3>River Research</h3><span class="one">Data and reports from River, Bitcoin only.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>What it shows</b><p>Who owns bitcoin, what is driving adoption in 2026, how businesses are buying and holding, and Bitcoin&rsquo;s history against its 200-week moving average &mdash; the same orange line as card 1.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="bitcoin security updates habits seed phrase metal dm scams verify address test send">
+            <summary><span class="num">37</span><h3>Bitcoin security &amp; updates</h3><span class="one">The habits that keep a stack safe.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>What it shows</b><p>Keep your seed phrase offline, stamped or engraved in metal; no one legitimate will DM you (support scams are the #1 way people lose bitcoin); verify the address twice because clipboard malware swaps addresses; and send a small test first to a new wallet or address.</p></div>
+              <div class="row warn"><b>Watch out</b><p>Read this card before your first self-custody transfer, not after.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="inheritance kit checklist heirs legacy letter recovery words metal trusted person test restore">
+            <summary><span class="num">38</span><h3>Inheritance kit</h3><span class="one">A six-item checklist so your heirs can actually find your bitcoin.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>What it shows</b><p>A checklist, saved only in your browser: recovery words on metal; the metal stored separately from the wallet, with a second copy elsewhere; a letter to your heirs (what Bitcoin is, that you own some, who can help &mdash; without the recovery words in it); a wallet inventory; one trusted person who knows the plan exists; and a test restore from the backup, done at least once with a small amount.</p></div>
+              <div class="row"><b>The key distinction</b><p>The letter says where the metal is. It never contains the recovery words themselves.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="how to not get scammed tells guaranteed returns giveaway pressure recovery words fraud">
+            <summary><span class="num">39</span><h3>How to not get scammed</h3><span class="one">The six tells of a Bitcoin scam.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>What it shows</b><p>The tells, one by one: guaranteed returns; they contacted you first; &ldquo;send some to get more&rdquo; giveaways and verification deposits; &ldquo;hurry, act now&rdquo; pressure; anyone asking for your recovery words; and a trading site you have never heard of showing profits you can never withdraw.</p></div>
+              <div class="row"><b>The closing rule</b><p>If you have to ask whether it is a scam, treat it as one.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="bitcoin milestones genesis block pizza day halvings el salvador etfs history">
+            <summary><span class="num">40</span><h3>Bitcoin milestones</h3><span class="one">Sixteen years in six lines.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>What it shows</b><p>The genesis block (January 2009), Bitcoin Pizza Day (May 2010 &mdash; 10,000 BTC for two pizzas), the four halvings (2012, 2016, 2020, 2024), legal tender in El Salvador (September 2021), and US spot Bitcoin ETFs (January 2024).</p></div>
+              <div class="row"><b>How to read it</b><p>Context for everything else on the page.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="bitcoin-only youtube channels video player watch 16 channels">
+            <summary><span class="num">41</span><h3>Bitcoin-only YouTube</h3><span class="one">16 Bitcoin-only channels in one player.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>How to use it</b><p>Pick one of 16 channels and its latest videos play right on the card. Every channel covers Bitcoin and nothing else &mdash; one player, no feed-hopping.</p></div>
+            </div>
+          </details>
+
+          <details class="gcard" data-search="bitcoin basics guide slides beginner new to bitcoin start here eleven lessons">
+            <summary><span class="num">42</span><h3>Bitcoin basics guide</h3><span class="one">&ldquo;New to Bitcoin? Start here&rdquo; &mdash; eleven short slides, one idea at a time.</span><span class="chev">&#9662;</span></summary>
+            <div class="body">
+              <div class="row"><b>How to use it</b><p>Tap Next through all eleven slides, in order: 1) What is Bitcoin? 2) You don&rsquo;t need a whole one. 3) Your wallet and your keys. 4) Sending and receiving. 5) Why only 21 million? 6) Stay safe. 7) Pay straight from dollars. 8) Three easy steps. 9) Sending with Cash App. 10) Sending with Strike. 11) Good to know.</p></div>
+              <div class="row"><b>What to take away</b><p>Bitcoin is internet cash you hold yourself; it divides into 100 million sats per coin; your recovery words are the master backup and belong stamped or engraved in metal (steel or titanium) for long-term storage &mdash; paper is temporary only; Lightning is fast and cheap, on-chain is slower and final; and payments cannot be undone, so check the address and start small.</p></div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ================= GLOSSARY ================= -->
+      <section id="glossary">
+        <div class="sec-head"><h2>Glossary, safety rules, and questions</h2><span class="tag">Plain English, all of it.</span></div>
+
+        <h3 style="color:var(--ink); margin:26px 0 0; font-size:20px;">Glossary</h3>
+        <dl class="gloss">
+          <div><dt>Sat / satoshi</dt><dd>The smallest piece of bitcoin. 100,000,000 sats = 1 BTC.</dd></div>
+          <div><dt>Mempool</dt><dd>The waiting room for payments that have been sent but not yet included in a block.</dd></div>
+          <div><dt>UTXO</dt><dd>One individual &ldquo;coin&rdquo; in your wallet &mdash; a single amount you received. Spending several UTXOs costs more in fees than spending one.</dd></div>
+          <div><dt>vByte (vB)</dt><dd>The size unit fees are priced in. Fee = size in vBytes times the rate in sat/vB.</dd></div>
+          <div><dt>Halving</dt><dd>The roughly four-yearly event that cuts the new-bitcoin reward per block in half.</dd></div>
+          <div><dt>Difficulty adjustment</dt><dd>The network&rsquo;s self-tuning, every 2,016 blocks, that keeps blocks averaging 10 minutes.</dd></div>
+          <div><dt>DCA</dt><dd>Dollar-cost averaging &mdash; buying a fixed dollar amount on a schedule instead of one lump sum.</dd></div>
+          <div><dt>FIFO</dt><dd>First in, first out &mdash; selling your oldest coins first when working out gains.</dd></div>
+          <div><dt>Seed phrase / recovery words</dt><dd>The word list that can restore your wallet. Whoever has it has the bitcoin.</dd></div>
+          <div><dt>Signing device</dt><dd>A hardware wallet &mdash; it holds keys offline and signs payments without exposing them.</dd></div>
+        </dl>
+
+        <h3 style="color:var(--ink); margin:30px 0 0; font-size:20px;">Five safety rules the site repeats &mdash; because they work</h3>
+        <ol class="rules">
+          <li>Recovery words stay offline, on metal &mdash; never photographed, never typed into a website.</li>
+          <li>No one legitimate will DM you with support, offers, or &ldquo;verification.&rdquo;</li>
+          <li>Verify an address twice &mdash; check the first and last characters.</li>
+          <li>Send a small test first to any new wallet or address.</li>
+          <li>Bitcoin payments cannot be undone. Slow down before you confirm.</li>
+        </ol>
+
+        <h3 style="color:var(--ink); margin:30px 0 0; font-size:20px;">Common questions</h3>
+        <div class="faq">
+          <details>
+            <summary>A card shows dashes instead of numbers</summary>
+            <p>Its live data has not loaded yet. Wait a few seconds and let the page finish; live figures come from public sources such as mempool.space and Coinbase history.</p>
+          </details>
+          <details>
+            <summary>My Stack is empty on my other device</summary>
+            <p>Expected &mdash; it lives in one browser on one device. Export from the first device and import on the second, using My Stack&rsquo;s CSV export / import or backup / restore.</p>
+          </details>
+          <details>
+            <summary>Do the projections tell me what price will do?</summary>
+            <p>No. The DCA calculator, Withdrawal simulator, and future-price card all run on a growth rate or price you choose. The backtest and history cards show the past only.</p>
+          </details>
+          <details>
+            <summary>Where does the guide&rsquo;s donation card fit in?</summary>
+            <p>At the foot of Bitulator itself there is a Support Bitulator card (Lightning address bitulator@rizful.com). Donations keep the site running and ad-free &mdash; it&rsquo;s not one of the 42 tool cards, so it isn&rsquo;t numbered here.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- ================= QUICK REFERENCE ================= -->
+      <section id="reference">
+        <div class="sec-head"><h2>Quick reference</h2><span class="tag">All 42 cards at a glance.</span></div>
+        <div class="ref-grid">
+          <div class="ref-box">
+            <h3>Market right now</h3>
+            <ul>
+              <li><b>Live BTC chart</b><span>See 3 months of price against the 200-week average</span></li>
+              <li><b>Fear &amp; Greed</b><span>Gauge market mood, 0&ndash;100</span></li>
+              <li><b>Mayer Multiple &amp; ATH</b><span>Compare price with its 200-day average and its peak</span></li>
+              <li><b>On this day</b><span>See price on this date 1, 2, and 4 years ago</span></li>
+              <li><b>Drawdown from ATH</b><span>See how far below the peak price sits</span></li>
+              <li><b>Bitcoin market cap</b><span>Size Bitcoin against gold and all crypto</span></li>
+              <li><b>Stacker News Feed</b><span>Read top ~bitcoin community posts</span></li>
+              <li><b>Bitcoin Macro News</b><span>Read filtered Bitcoin-only headlines</span></li>
+            </ul>
+          </div>
+          <div class="ref-box">
+            <h3>Network</h3>
+            <ul>
+              <li><b>Bitcoin network</b><span>Check hashrate, backlog, and block time</span></li>
+              <li><b>Latest blocks</b><span>Watch new blocks land, about every 10 minutes</span></li>
+              <li><b>Difficulty Countdown</b><span>See when difficulty next re-tunes</span></li>
+              <li><b>Halving Countdown</b><span>Count down to block 1,050,000</span></li>
+              <li><b>Bitcoin supply</b><span>See mined, remaining, and daily new supply</span></li>
+              <li><b>Lightning Network</b><span>Check Lightning capacity, channels, and nodes</span></li>
+              <li><b>Address &amp; tx lookup</b><span>Open any address or payment in an explorer tab</span></li>
+              <li><b>Block Explorer</b><span>Look up a tx, block, or address on the card</span></li>
+            </ul>
+          </div>
+          <div class="ref-box">
+            <h3>Convert &amp; calculate</h3>
+            <ul>
+              <li><b>BTC/SATs Calculator</b><span>Flip between BTC, sats, and dollars</span></li>
+              <li><b>Fee calculator</b><span>Price an on-chain send; set a fee-drop alert</span></li>
+              <li><b>UTXO consolidation</b><span>Compare consolidating now vs. later</span></li>
+              <li><b>Your hour in sats</b><span>See your wage in sats</span></li>
+              <li><b>What 1 BTC buys</b><span>See 1 BTC in cars, gold, homes, groceries</span></li>
+              <li><b>Moscow Time</b><span>Read sats per dollar as a clock</span></li>
+            </ul>
+          </div>
+          <div class="ref-box">
+            <h3>Plan your stack</h3>
+            <ul>
+              <li><b>My Stack</b><span>Track buys, cost basis, and live worth</span></li>
+              <li><b>Tax-lot tracker (FIFO)</b><span>Work out a sale&rsquo;s gain, oldest coins first</span></li>
+              <li><b>Withdrawal simulator</b><span>Test how long a stack lasts at a yearly spend</span></li>
+              <li><b>DCA calculator</b><span>Project steady buys at an assumed growth rate</span></li>
+              <li><b>DCA backtest</b><span>Replay steady buys on real past prices</span></li>
+              <li><b>Stack goal</b><span>Measure progress to a BTC target</span></li>
+              <li><b>Stack at a future price</b><span>Value your stack at a what-if price</span></li>
+              <li><b>House down payment</b><span>Measure a down payment in bitcoin</span></li>
+              <li><b>What $100 did</b><span>See a past $100 buy&rsquo;s value today</span></li>
+              <li><b>Purchasing power</b><span>Compare dollars kept vs. Bitcoin bought</span></li>
+              <li><b>Historical price</b><span>See year-by-year starting prices</span></li>
+            </ul>
+          </div>
+          <div class="ref-box">
+            <h3>Learn &amp; watch</h3>
+            <ul>
+              <li><b>Bitcoin resources</b><span>Open the vetted reading list</span></li>
+              <li><b>Recommended Products</b><span>Browse 21 picks in 8 groups</span></li>
+              <li><b>River Research</b><span>Read River&rsquo;s ownership and adoption data</span></li>
+              <li><b>Security &amp; updates</b><span>Review the habits that keep a stack safe</span></li>
+              <li><b>Inheritance kit</b><span>Complete the 6-item legacy checklist</span></li>
+              <li><b>How to not get scammed</b><span>Learn the six scam tells</span></li>
+              <li><b>Bitcoin milestones</b><span>See 16 years in six lines</span></li>
+              <li><b>Bitcoin-only YouTube</b><span>Watch 16 Bitcoin-only channels in one player</span></li>
+              <li><b>Bitcoin basics guide</b><span>Learn the basics in 11 slides</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div><a href="https://bitulator.xyz">Bitulator</a> &mdash; bitulator.xyz &middot; This guide covers v2.42 (December 5, 2026)</div>
+        <div class="fine">No accounts, no sign-ups, nothing you type leaves your browser. Projections are sample math, not predictions; the tax worksheet is not tax advice.</div>
+      </footer>
+    </div>
+
+    <button id="toTop" type="button" aria-label="Back to top">&uarr;</button>
+
+    <script>
+      (function () {
+        // Find a card: filter guide cards by name + keywords.
+        var input = document.getElementById('find');
+        var count = document.getElementById('findCount');
+        var cards = Array.prototype.slice.call(document.querySelectorAll('.gcard'));
+        var sections = Array.prototype.slice.call(document.querySelectorAll('section'));
+
+        function applyFilter() {
+          var q = input.value.trim().toLowerCase();
+          if (!q) {
+            cards.forEach(function (c) { c.classList.remove('hidden'); });
+            sections.forEach(function (s) { s.style.display = ''; });
+            count.textContent = '';
+            return;
+          }
+          var shown = 0;
+          cards.forEach(function (c) {
+            var hay = (c.querySelector('h3').textContent + ' ' + (c.getAttribute('data-search') || '')).toLowerCase();
+            var hit = q.split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
+            c.classList.toggle('hidden', !hit);
+            if (hit) { shown++; c.open = true; }
+          });
+          // Hide the non-card sections while searching; keep card sections that still show something.
+          sections.forEach(function (s) {
+            if (s.id === 'start' || s.id === 'glossary') { s.style.display = 'none'; return; }
+            var any = s.querySelector('.gcard:not(.hidden)');
+            s.style.display = any ? '' : 'none';
+          });
+          count.textContent = shown === 0
+            ? 'No card matches that. Try a shorter word — “fee”, “dca”, “stack”.'
+            : shown + (shown === 1 ? ' card matches' : ' cards match') + ' — tap a card to read it.';
+        }
+        input.addEventListener('input', applyFilter);
+
+        // Expand / collapse all cards within a section.
+        document.querySelectorAll('[data-toggle-section]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var sec = btn.closest('section');
+            var list = sec.querySelectorAll('.gcard:not(.hidden)');
+            var anyClosed = Array.prototype.some.call(list, function (c) { return !c.open; });
+            list.forEach(function (c) { c.open = anyClosed; });
+            btn.textContent = anyClosed ? 'Collapse all in this section' : 'Expand all in this section';
+          });
+        });
+
+        // Back to top, like the site's yellow button.
+        var toTop = document.getElementById('toTop');
+        window.addEventListener('scroll', function () {
+          toTop.style.display = window.scrollY > 700 ? 'block' : 'none';
+        }, { passive: true });
+        toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      })();
+    </script>
+  </body>
+</html>
