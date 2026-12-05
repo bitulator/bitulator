@@ -212,6 +212,15 @@
   .card{transition:border-color .35s ease,box-shadow .35s ease}
   .card.deep-flash{border-color:var(--accent);box-shadow:0 0 0 2px rgba(253,224,71,.55),0 0 28px rgba(253,224,71,.28)}
   .card .body{font-size:.95rem}
+  .card.expanded{grid-column:1/-1}
+  .expand-btn{
+    flex:none;width:44px;height:44px;border-radius:10px;border:1px solid transparent;
+    background:transparent;color:var(--faint);cursor:pointer;line-height:1;
+    display:inline-flex;align-items:center;justify-content:center;padding:0;
+  }
+  .expand-btn:hover{color:var(--accent)}
+  .expand-btn svg{width:20px;height:20px;display:block;flex:none}
+  .expand-btn[aria-expanded="true"]{color:var(--accent)}
   .stat-rows{display:flex;flex-direction:column}
   .stat-row{
     display:flex;justify-content:space-between;gap:12px;padding:7px 0;
@@ -1745,7 +1754,7 @@
 
   <footer>
     <p class="footer-credit">Made by <a href="https://x.com/countbitcoin" target="_blank" rel="noopener">Unit of A Count</a> w/ ❤️</p>
-    <p class="footer-updated">Last updated December 1, 2026 · v2.40</p>
+    <p class="footer-updated">Last updated December 5, 2026 · v2.41</p>
     <p class="footer-contact"><a href="/contact">Contact</a></p>
     <div class="footer-socials" aria-label="Bitulator on social media">
       <a href="https://github.com/bitulator/bitulator" target="_blank" rel="noopener" aria-label="Bitulator on GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fde047" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.97.72 2.19.72 1.21v3.13c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
@@ -4088,6 +4097,37 @@
       btn.addEventListener("click", function(){ handleShare(btn, card); });
     })(shareCards[i]);
   }
+  /* Expand / collapse: widen a card across the full grid row */
+  var EXPAND_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>';
+  var COLLAPSE_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>';
+  function setExpanded(card, btn, on){
+    var changed = card.classList.contains("expanded") !== on;
+    card.classList.toggle("expanded", on);
+    btn.setAttribute("aria-expanded", on ? "true" : "false");
+    var title = card.getAttribute("data-title") || "card";
+    btn.setAttribute("aria-label", (on ? "Collapse " : "Expand ") + title);
+    btn.title = (on ? "Collapse " : "Expand ") + title;
+    btn.innerHTML = on ? COLLAPSE_SVG : EXPAND_SVG;
+    if (changed){ setTimeout(function(){ try{ window.dispatchEvent(new Event("resize")); }catch(e){} }, 60); }
+  }
+  var expandCards = document.querySelectorAll("[data-card]");
+  for (var ei = 0; ei < expandCards.length; ei++){
+    (function(card){
+      if (card.classList.contains("wide")) return;
+      var top = card.querySelector(".card-top");
+      if (!top) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "expand-btn";
+      var shareBtn = top.querySelector("[data-share-btn]");
+      if (shareBtn) top.insertBefore(btn, shareBtn); else top.appendChild(btn);
+      setExpanded(card, btn, false);
+      btn.addEventListener("click", function(){
+        setExpanded(card, btn, !card.classList.contains("expanded"));
+      });
+      card.__expandBtn = btn;
+    })(expandCards[ei]);
+  }
   /* Deep link: ?card=<slug> scrolls to that card and highlights it briefly */
   try{
     var params = new URLSearchParams(window.location.search);
@@ -4102,6 +4142,7 @@
           target.scrollIntoView({ behavior: "smooth", block: "center" });
           target.classList.add("deep-flash");
           target.classList.add("flash");
+          if (target.__expandBtn) setExpanded(target, target.__expandBtn, true);
           setTimeout(function(){
             target.classList.remove("deep-flash");
             target.classList.remove("flash");
