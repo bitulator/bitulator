@@ -283,7 +283,7 @@
           <div class="step">
             <span class="n">2</span>
             <h3>Use the hero converter first</h3>
-            <p>The converter at the very top is the fastest tool on the site. Type an amount, pick the unit &mdash; USD, SAT, or BTC &mdash; and read the converted values instantly at the live price. It is the quickest way to answer &ldquo;how many sats is that?&rdquo; The quick buttons ($10, $50, $100, $1,000) fill in common amounts with one tap.</p>
+            <p>The converter at the very top is the fastest tool on the site. Type an amount, pick the unit &mdash; USD, SAT, or BTC &mdash; and read the converted values instantly at the live price. The price line always shows <strong>sats per dollar</strong> too. It is the quickest way to answer &ldquo;how many sats is that?&rdquo; The quick buttons ($10, $50, $100, $1,000) fill in common amounts with one tap. Want a what-if? Type your own figure in <strong>Custom BTC price</strong> and the converter runs at that price instead &mdash; the line turns amber and says &ldquo;your custom price,&rdquo; and <strong>Back to live</strong> restores the live price in one tap.</p>
           </div>
           <div class="step">
             <span class="n">3</span>
@@ -303,7 +303,7 @@
           <div class="step">
             <span class="n">6</span>
             <h3>Know where your data lives</h3>
-            <p>My Stack buys, tax-lot sales, the inheritance checklist, your starred cards, and your mode choice are saved <strong>only in your browser, on your device</strong>. Nothing is uploaded. The flip side: clearing your browser data erases that saved work &mdash; so back up My Stack with its CSV export / import and backup / restore controls before you clear anything or switch devices.</p>
+            <p>My Stack buys, tax-lot sales, the inheritance checklist, your starred cards, and your mode choice are saved <strong>only in your browser, on your device</strong>. Nothing is uploaded. The flip side: clearing your browser data erases that saved work &mdash; so back up My Stack with its CSV export / import and backup / restore controls before you clear anything or switch devices. A custom BTC price is the exception: it is never saved at all, so a fresh visit always starts at the live price.</p>
           </div>
         </div>
 
@@ -481,10 +481,12 @@
         <p class="sec-note">Six tools for the questions that come up constantly: what things cost in sats, what a send costs in fees, and what your time is worth in bitcoin.</p>
         <div class="sec-tools"><button class="mini-btn" data-toggle-section type="button">Expand all in this section</button></div>
         <div class="grid">
-          <details class="gcard" data-search="btc sats calculator convert dollars units full size converter">
-            <summary><span class="num">17</span><h3>BTC/SATs Calculator</h3><span class="one">Flip between BTC, sats, and dollars, all three side by side.</span><span class="chev">&#9662;</span></summary>
+          <details class="gcard" data-search="btc sats calculator convert dollars units full size converter custom price sats per dollar what if back to live">
+            <summary><span class="num">17</span><h3>BTC/SATs Calculator</h3><span class="one">Flip between BTC, sats, and dollars &mdash; live price or your own.</span><span class="chev">&#9662;</span></summary>
             <div class="body">
-              <div class="row"><b>How to use it</b><p>Type an amount in BTC and read it back in dollars and in sats at the live price. This is the full-size version of the hero converter &mdash; use it when you want all three units side by side.</p></div>
+              <div class="row"><b>How to use it</b><p>Type an amount, pick the unit &mdash; USD, SAT, or BTC &mdash; and read the other two back at the live price, with a <strong>Sats per dollar</strong> row underneath. This is the full-size version of the hero converter &mdash; use it when you want all three units side by side.</p></div>
+              <div class="row"><b>Custom price</b><p>Type your own figure in <strong>Custom BTC price ($)</strong> to run the math at any price you choose &mdash; say $250,000, where a dollar buys 400 sats. The price line turns amber and says &ldquo;your custom price&rdquo; so it can never be mistaken for the live price, and <strong>Back to live</strong> clears it in one tap. The hero converter and this card share one custom price: set it in either and both use it.</p></div>
+              <div class="row warn"><b>Watch out</b><p>A custom price changes only the two converters &mdash; every other card keeps using the live price. It is not saved, either: reload or come back later and you are on the live price again.</p></div>
             </div>
           </details>
 
@@ -746,7 +748,7 @@
           </details>
           <details>
             <summary>Do the projections tell me what price will do?</summary>
-            <p>No. The DCA calculator, Withdrawal simulator, and future-price card all run on a growth rate or price you choose. The backtest and history cards show the past only.</p>
+            <p>No. The DCA calculator, Withdrawal simulator, and future-price card all run on a growth rate or price you choose, and a custom BTC price in the converters is just your own what-if. The backtest and history cards show the past only.</p>
           </details>
           <details>
             <summary>Where does the guide&rsquo;s donation card fit in?</summary>
@@ -788,7 +790,7 @@
           <div class="ref-box">
             <h3>Convert &amp; calculate</h3>
             <ul>
-              <li><b>BTC/SATs Calculator</b><span>Flip between BTC, sats, and dollars</span></li>
+              <li><b>BTC/SATs Calculator</b><span>Flip between BTC, sats, and dollars; custom price and sats per dollar</span></li>
               <li><b>Fee calculator</b><span>Price an on-chain send; set a fee-drop alert</span></li>
               <li><b>UTXO consolidation</b><span>Compare consolidating now vs. later</span></li>
               <li><b>Your hour in sats</b><span>See your wage in sats</span></li>
@@ -830,7 +832,7 @@
       </section>
 
       <footer>
-        <div><a href="https://bitulator.xyz">Bitulator</a> &mdash; bitulator.xyz &middot; This guide covers v2.42 (December 5, 2026)</div>
+        <div><a href="https://bitulator.xyz">Bitulator</a> &mdash; bitulator.xyz &middot; This guide covers v2.46 (December 11, 2026)</div>
         <div class="fine">No accounts, no sign-ups, nothing you type leaves your browser. Projections are sample math, not predictions; the tax worksheet is not tax advice.</div>
       </footer>
     </div>
