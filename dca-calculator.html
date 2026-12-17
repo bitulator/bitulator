@@ -774,8 +774,8 @@
     <div class="group-head"><h2>Network</h2><p>The machine underneath, in plain numbers.</p></div>
     <div class="grid">
 
-      <article class="card" data-card data-share="bno" data-title="Bitcoin network" data-keys="bitcoin network hashrate mempool nodes health stats">
-        <div class="card-top"><div class="t"><h3>Bitcoin network</h3><p class="sub">Hashrate, backlog, and nodes.</p></div><button class="share-btn" type="button" aria-label="Share Bitcoin network" title="Share Bitcoin network" data-share-btn><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-feedback" aria-hidden="true">Link copied</span></button><button class="star" type="button" aria-label="Star Bitcoin network" aria-pressed="false">★</button></div>
+      <article class="card" data-card data-share="bno" data-title="Bitcoin network" data-keys="bitcoin network hashrate mempool block time health stats">
+        <div class="card-top"><div class="t"><h3>Bitcoin network</h3><p class="sub">Hashrate, backlog, and block time.</p></div><button class="share-btn" type="button" aria-label="Share Bitcoin network" title="Share Bitcoin network" data-share-btn><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-feedback" aria-hidden="true">Link copied</span></button><button class="star" type="button" aria-label="Star Bitcoin network" aria-pressed="false">★</button></div>
         <div class="body">
           <div class="stat-rows">
             <div class="stat-row"><span class="k">Hashrate</span><span class="v" id="net-hashrate">—</span></div>
@@ -819,7 +819,7 @@
             <div class="stat-row"><span class="k">Block reward</span><span class="v">3.125 BTC → 1.5625 BTC</span></div>
             <div class="stat-row"><span class="k">Supply already mined</span><span class="v" id="hcd-mined">—</span></div>
           </div>
-          <p class="note">Estimated from the live block height and recent block times — it shifts as blocks arrive faster or slower.</p>
+          <p class="note">Estimated from the live block height at the standard 10 minutes a block.</p>
         </div>
       </article>
 
@@ -979,7 +979,7 @@
         <div class="card-top"><div class="t"><h3>Moscow Time</h3><p class="sub">The price as a clock: sats per dollar.</p></div><button class="share-btn" type="button" aria-label="Share Moscow Time" title="Share Moscow Time" data-share-btn><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-feedback" aria-hidden="true">Link copied</span></button><button class="star" type="button" aria-label="Star Moscow Time" aria-pressed="false">★</button></div>
         <div class="body">
           <div class="out" style="text-align:center"><div class="big" id="moscow-clock" style="font-size:2.4rem;letter-spacing:.04em">—</div><div class="note" id="moscow-sub">—</div></div>
-          <p class="note">Bitcoiners read the sats-per-dollar rate like a clock. Lower time = stronger dollar… for now.</p>
+          <p class="note">Bitcoiners read the sats-per-dollar rate like a clock. Lower time = stronger bitcoin, weaker dollar… for now.</p>
         </div>
       </article>
 
@@ -1774,7 +1774,7 @@
 
   <footer>
     <p class="footer-credit">Made by <a href="https://x.com/countbitcoin" target="_blank" rel="noopener">Unit of A Count</a> w/ ❤️</p>
-    <p class="footer-updated">Last updated December 11, 2026 · v2.46</p>
+    <p class="footer-updated">Last updated December 17, 2026 · v2.47</p>
     <p class="footer-contact"><a href="/contact">Contact</a> · <a href="/user-guide">User Guide</a></p>
     <div class="footer-socials" aria-label="Bitulator on social media">
       <a href="https://github.com/bitulator/bitulator" target="_blank" rel="noopener" aria-label="Bitulator on GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fde047" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.97.72 2.19.72 1.21v3.13c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
@@ -1850,7 +1850,7 @@
   var liveMA200 = null, liveATH = null;       // from Coinbase daily history
   var liveATHDate = null;                     // date of that ATH (same history)
   var glanceDiffChange = null, glanceDiffBlocks = null, glanceDiffSample = false; // glance-bar difficulty, from mempool.space
-  var avgBlockMin = 10;                       // recent avg block time; 10-min fallback
+  var avgBlockMin = 10;                       // recent avg block time (network-card display + difficulty fallback only — the halving estimate deliberately uses the nominal 10 min/block)
   var halvTargetMs = null;                    // estimated halving timestamp (countdown)
   /* My Stack — persisted in this browser only (nothing is uploaded). */
   var STACK_KEY = "bitulator-mystack";
@@ -2029,7 +2029,15 @@
     $("fng-bar").style.left = S.fng + "%";
   }
 
-  function renderAll(){ renderGlance(); renderConverter(); renderPriceCards(); renderDCA(); renderGoal(); renderFuture(); renderHouse(); renderHundo(); renderMyStack(); renderPurchasingPower(); renderHalvingCountdown(); renderOnThisDay(); renderDrawdown(); }
+  function renderAll(){ renderGlance(); renderConverter(); renderPriceCards(); renderDCA(); renderGoal(); renderFuture(); renderHouse(); renderHundo(); renderMyStack(); renderPurchasingPower(); renderHalvingCountdown(); renderOnThisDay(); renderDrawdown();
+    // Price-driven cards that used to render only once at load — they kept
+    // the sample price after the live price arrived. They re-render here,
+    // on every live-price/height update, like the rest.
+    try { syncFifoPrice(); } catch(e){}
+    try { renderUTXO(); } catch(e){}
+    try { renderDBT(); } catch(e){}
+    try { renderWD(); } catch(e){}
+  }
 
   /* ---------- DCA ---------- */
   function renderDCA(){
@@ -2472,7 +2480,9 @@
     $("hcd-bar").style.width = ((S.height % 210000) / 210000 * 100).toFixed(1) + "%";
     var supply = supplyAt(S.height);
     $("hcd-mined").textContent = (supply / 21000000 * 100).toFixed(2) + "% of 21M";
-    halvTargetMs = Date.now() + left * avgBlockMin * 60000;
+    // Nominal 10 min/block on purpose: extrapolating the recent average
+    // block time made the estimate date swing by months between loads.
+    halvTargetMs = Date.now() + left * 10 * 60000;
     $("hcd-date").textContent = new Date(halvTargetMs).toLocaleDateString("en-US",{month:"short", day:"numeric", year:"numeric"});
     tickHalvingCountdown();
   }
@@ -3396,6 +3406,14 @@
 
   /* ---------- Tax-lot tracker (FIFO) over the My Stack buys ---------- */
   var FIFO_KEY = "bitulator-fifo-sells";
+  /* The sale-price field follows the live price (via renderAll) until the
+     visitor types their own — same rule as the My Stack price field. */
+  var fifoPriceTouched = false;
+  function syncFifoPrice(){
+    var el = $("fifo-price");
+    if (!el || fifoPriceTouched || document.activeElement === el) return;
+    el.value = Math.round(S.price);
+  }
   function fifoSells(){
     try { var s = JSON.parse(localStorage.getItem(FIFO_KEY) || "[]"); return Array.isArray(s) ? s : []; }
     catch(e){ return []; }
@@ -3447,6 +3465,7 @@
   if ($("fifo-add")){
     $("fifo-date").value = stackTodayStr();
     $("fifo-price").value = Math.round(S.price);
+    $("fifo-price").addEventListener("input", function(){ fifoPriceTouched = true; });
     $("fifo-add").addEventListener("click", function(){
       var btc = parseFloat($("fifo-amt").value) || 0;
       var price = parseFloat($("fifo-price").value) || 0;
@@ -3788,11 +3807,12 @@
   setInterval(function(){ if (!document.hidden) refreshNews(); }, 15 * 60 * 1000);
 
   /* ---------- Bitcoin Macro News: CoinDesk, Cointelegraph and Decrypt
-     via rss2json — Bitcoin-only filter, exactly as the original card:
-     a headline shows if it matches /bitcoin|btc/i, OR it matches the
-     macro list AND does not match the altcoin blocklist. All three
-     feeds are merged, deduped by title, sorted newest first, and the
-     newest 8 are shown. On total failure, show one plain
+     via rss2json — Bitcoin-only filter: the altcoin blocklist is checked
+     FIRST and wins over both branches (a multi-asset roundup that happens
+     to name BTC next to ETH/NEAR is not Bitcoin news). A headline then
+     shows if it matches /bitcoin|btc/i, OR it matches the macro list.
+     All three feeds are merged, deduped by title, sorted newest first,
+     and the newest 8 are shown. On total failure, show one plain
      "couldn't load" line that retries on tap — never fake headlines. */
   var MACRO_NEWS_FEEDS = [
     { source: "CoinDesk", url: "https://www.coindesk.com/arc/outboundfeeds/rss" },
@@ -3801,12 +3821,14 @@
   ];
   var MACRO_BTC_RE = /bitcoin|btc/i;
   var MACRO_MACRO_RE = /fed|federal reserve|interest rate|inflation|cpi|treasury|dollar|gold|liquidity|recession|tariff|jobs report|powell|central bank|money supply|yield/i;
-  var MACRO_BLOCK_RE = /ethereum|solana|dogecoin|xrp|altcoin|memecoin|nft|cardano|bnb|tron|avalanche|chainlink|polygon|shiba|litecoin|stablecoin/i;
+  var MACRO_BLOCK_RE = /ethereum|solana|dogecoin|xrp|altcoin|memecoin|meme coin|nft|cardano|bnb|\btron\b|avalanche|chainlink|polygon|\bmatic\b|shiba|litecoin|stablecoin|ripple|polkadot|cosmos|algorand|stellar|monero|zcash|tether|uniswap|hyperliquid|worldcoin|ethereum classic|bitcoin cash|bitcoin sv|tokenized|tokenised|tokenization|tokenisation|web3|\bdefi\b/i;
+  var MACRO_TICKER_RE = /\b(eth|sol|xrp|ada|ltc|bch|trx|xlm|zec|xmr|apt|sui|arb|inj|sei|tia|kas|hbar|wld|pepe|bonk|wif|shib|doge|usdt|usdc|avax|atom|algo|ant)\b/i;
   var macroNewsRendered = false;
   var macroNewsStories = [];
   function macroTitleAllowed(title){
+    if (MACRO_BLOCK_RE.test(title) || MACRO_TICKER_RE.test(title)) return false;
     if (MACRO_BTC_RE.test(title)) return true;
-    return MACRO_MACRO_RE.test(title) && !MACRO_BLOCK_RE.test(title);
+    return MACRO_MACRO_RE.test(title);
   }
   function renderMacroNewsError(){
     if (macroNewsRendered) return; // keep good headlines if a refresh fails
