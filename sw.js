@@ -2,7 +2,7 @@
 // with a cache fallback so the app still opens offline.
 const CACHE = 'bitulator-v2';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
-  './sats-converter.html', './fee-calculator.html', './dca-calculator.html', './halving-countdown.html',
+  './sats-converter.html', './fee-calculator.html', './dca-calculator.html', './halving-countdown.html', './mining-cost.html',
   './fear-and-greed.html', './purchasing-power.html', './my-stack.html', './on-this-day.html',
   './bitcoin-chart.html', './bitcoin-guide.html'];
 

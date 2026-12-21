@@ -22,6 +22,7 @@
   <url><loc>https://bitulator.xyz/share/bln.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://bitulator.xyz/share/blu.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://bitulator.xyz/share/bmc.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bitulator.xyz/share/bmco.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://bitulator.xyz/share/bml.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://bitulator.xyz/share/bmn.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://bitulator.xyz/share/bmto.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -57,6 +58,11 @@
   </url>
   <url>
     <loc>https://bitulator.xyz/halving-countdown</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bitulator.xyz/mining-cost</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
