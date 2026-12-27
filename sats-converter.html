@@ -642,7 +642,7 @@
     <div class="search-meta" id="search-meta" aria-live="polite"></div>
     <div class="empty" id="search-empty" hidden>
       <strong>No tool matches that.</strong>
-      Try a shorter word — “fee”, “price”, “stack”, “block” — or clear the search to see all 42 tools.
+      Try a shorter word — “fee”, “price”, “stack”, “block” — or clear the search to see all 43 tools.
     </div>
   </div>
 
@@ -805,6 +805,38 @@
             <div class="stat-row"><span class="k">Adjustment around</span><span class="v" id="dac-when">—</span></div>
           </div>
           <p class="note" id="dac-note">Live from mempool.space. The estimate moves as blocks arrive faster or slower than 10 minutes.</p>
+        </div>
+      </article>
+
+      <article class="card" data-card data-share="bmco" data-title="Cost to mine 1 BTC" data-keys="cost mine mining 1 btc electricity power kwh efficiency miner asic production break-even breakeven cheap power">
+        <div class="card-top"><div class="t"><h3>Cost to mine 1 BTC</h3><p class="sub">The electricity bill behind one new bitcoin.</p></div><button class="share-btn" type="button" aria-label="Share Cost to mine 1 BTC" title="Share Cost to mine 1 BTC" data-share-btn><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-feedback" aria-hidden="true">Link copied</span></button><button class="star" type="button" aria-label="Star Cost to mine 1 BTC" aria-pressed="false">★</button></div>
+        <div class="body">
+          <div class="out" style="text-align:center"><div class="big" id="mine-cost" style="font-size:1.7rem">—</div><div class="note">electricity only, per BTC</div></div>
+          <div class="field"><label for="mine-rate">Electricity price: <strong id="mine-rate-lab">5.0¢ / kWh</strong></label><input type="range" id="mine-rate" min="1" max="30" step="0.1" value="5"></div>
+          <div class="field">
+            <div class="toggle full" role="group" aria-label="Electricity price presets">
+              <button type="button" data-mine-rate="3" aria-pressed="false">3¢ stranded</button>
+              <button type="button" data-mine-rate="5" aria-pressed="true">5¢ industrial</button>
+              <button type="button" data-mine-rate="12" aria-pressed="false">12¢ small business</button>
+              <button type="button" data-mine-rate="18" aria-pressed="false">18¢ home</button>
+            </div>
+          </div>
+          <div class="field"><label for="mine-eff">Miner efficiency: <strong id="mine-eff-lab">17.5 J/TH</strong></label><input type="range" id="mine-eff" min="10" max="40" step="0.5" value="17.5"></div>
+          <div class="field">
+            <div class="toggle full" role="group" aria-label="Miner efficiency presets">
+              <button type="button" data-mine-eff="15" aria-pressed="false">15 J/TH · newest</button>
+              <button type="button" data-mine-eff="17.5" aria-pressed="true">17.5 J/TH · modern</button>
+              <button type="button" data-mine-eff="29.5" aria-pressed="false">29.5 J/TH · older fleet</button>
+            </div>
+          </div>
+          <div class="stat-rows">
+            <div class="stat-row"><span class="k">BTC price</span><span class="v" id="mine-price">—</span></div>
+            <div class="stat-row"><span class="k">Power vs price</span><span class="v" id="mine-margin">—</span></div>
+            <div class="stat-row"><span class="k">Break-even power price</span><span class="v" id="mine-breakeven">—</span></div>
+            <div class="stat-row"><span class="k">Electricity per BTC</span><span class="v" id="mine-kwh">—</span></div>
+            <div class="stat-row"><span class="k">Difficulty</span><span class="v" id="mine-diff">—</span></div>
+          </div>
+          <p class="note" id="mine-note">Electricity only — hardware &amp; hosting extra. Difficulty live from mempool.space (Dec 21, 2026 figure if it can't load); price is Bitulator's live BTC price.</p>
         </div>
       </article>
 
@@ -1774,7 +1806,7 @@
 
   <footer>
     <p class="footer-credit">Made by <a href="https://x.com/countbitcoin" target="_blank" rel="noopener">Unit of A Count</a> w/ ❤️</p>
-    <p class="footer-updated">Last updated December 17, 2026 · v2.47</p>
+    <p class="footer-updated">Last updated December 21, 2026 · v2.48</p>
     <p class="footer-contact"><a href="/contact">Contact</a> · <a href="/user-guide">User Guide</a></p>
     <div class="footer-socials" aria-label="Bitulator on social media">
       <a href="https://github.com/bitulator/bitulator" target="_blank" rel="noopener" aria-label="Bitulator on GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fde047" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.97.72 2.19.72 1.21v3.13c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
@@ -2037,6 +2069,7 @@
     try { renderUTXO(); } catch(e){}
     try { renderDBT(); } catch(e){}
     try { renderWD(); } catch(e){}
+    try { renderMineCost(); } catch(e){}
   }
 
   /* ---------- DCA ---------- */
@@ -2879,7 +2912,7 @@
     $("search-empty").hidden = !(q && shown === 0);
     $("search-meta").textContent = q
       ? (shown === 0 ? "" : shown + (shown===1 ? " tool matches" : " tools match") + " “" + $("tool-search").value.trim() + "”")
-      : "42 tools in 6 groups — or type to filter instantly.";
+      : "43 tools in 6 groups — or type to filter instantly.";
   }
   $("tool-search").addEventListener("input", applySearch);
   $("nav-search").addEventListener("click", function(){
@@ -3684,6 +3717,76 @@
     $("dac-note").textContent = "Live data didn't load — showing sample figures. Live from mempool.space when it loads.";
   });
 
+  /* ---------- Cost to mine 1 BTC ----------
+     Electricity only. Expected hashes for 1 BTC = difficulty x 2^32,
+     divided by the 3.125 BTC block reward; energy = hashes (in TH) x
+     efficiency (J/TH), converted to kWh and priced at the chosen power
+     rate. Difficulty is live from mempool.space, with the Dec 21, 2026
+     figure as the fallback. The price is S.price, so this card also
+     re-renders from renderAll() on every live-price update, like the
+     other price-driven cards. Hardware & hosting are NOT included. */
+  var MINE_DIFF_FALLBACK = 134.676186573114e12; // Dec 21, 2026
+  var mineDifficulty = MINE_DIFF_FALLBACK;
+  var mineDiffLive = false;
+  function mineSyncPresets(attr, val){
+    var btns = document.querySelectorAll("[data-" + attr + "]");
+    for (var i = 0; i < btns.length; i++){
+      btns[i].setAttribute("aria-pressed",
+        parseFloat(btns[i].getAttribute("data-" + attr)) === val ? "true" : "false");
+    }
+  }
+  function renderMineCost(){
+    var rateEl = $("mine-rate"), effEl = $("mine-eff");
+    if (!rateEl || !effEl) return;
+    var rate = parseFloat(rateEl.value) || 5;
+    var eff = parseFloat(effEl.value) || 17.5;
+    $("mine-rate-lab").textContent = rate.toFixed(1) + "\u00a2 / kWh";
+    $("mine-eff-lab").textContent = eff.toFixed(1) + " J/TH";
+    mineSyncPresets("mine-rate", rate);
+    mineSyncPresets("mine-eff", eff);
+    var d = (isFinite(mineDifficulty) && mineDifficulty > 0) ? mineDifficulty : MINE_DIFF_FALLBACK;
+    var kwh = d * 4294967296 / 3.125 / 1e12 * eff / 3.6e6;
+    var cost = kwh * rate / 100;
+    $("mine-cost").textContent = fmtUSD(cost);
+    $("mine-price").textContent = fmtUSD(S.price) + (S.live.price ? " \u00b7 live" : " \u00b7 sample");
+    var mv = $("mine-margin");
+    mv.innerHTML = "";
+    var m = (S.price - cost) / S.price * 100;
+    if (Math.abs(m) < 0.5){
+      mv.textContent = "Power alone \u2248 the price";
+    } else {
+      var s = document.createElement("span");
+      s.className = cost <= S.price ? "pos" : "neg";
+      s.textContent = Math.abs(m).toFixed(0) + "% " + (cost <= S.price ? "under" : "over");
+      mv.appendChild(s);
+      mv.appendChild(document.createTextNode(" price"));
+    }
+    $("mine-breakeven").textContent = (S.price / kwh * 100).toFixed(1) + "\u00a2 / kWh";
+    $("mine-kwh").textContent = fmtNum(kwh) + " kWh";
+    $("mine-diff").textContent = (d / 1e12).toFixed(2) + "T" + (mineDiffLive ? "" : " (sample)");
+  }
+  (function(){
+    var rateEl = $("mine-rate"), effEl = $("mine-eff");
+    if (!rateEl || !effEl) return;
+    rateEl.addEventListener("input", renderMineCost);
+    effEl.addEventListener("input", renderMineCost);
+    var btns = document.querySelectorAll("[data-mine-rate], [data-mine-eff]");
+    for (var i = 0; i < btns.length; i++){
+      btns[i].addEventListener("click", function(){
+        var r = this.getAttribute("data-mine-rate"), e = this.getAttribute("data-mine-eff");
+        if (r !== null) rateEl.value = r;
+        if (e !== null) effEl.value = e;
+        renderMineCost();
+      });
+    }
+  })();
+  getJSON("https://mempool.space/api/v1/mining/hashrate/3d").then(function(j){
+    if (j && isFinite(j.currentDifficulty) && j.currentDifficulty > 0){
+      mineDifficulty = j.currentDifficulty; mineDiffLive = true; renderMineCost();
+    }
+  }).catch(function(){});
+  renderMineCost();
+
   getJSON("https://mempool.space/api/v1/lightning/statistics/latest").then(function(j){
     if (!j || !j.latest) throw new Error("bad");
     var L = j.latest;
@@ -4102,7 +4205,7 @@
     var note = document.getElementById("mode-note");
     if (note) note.textContent = m === "new"
       ? "The friendly front door: the converter and the beginner\u2019s guide. The full dashboard is one tap away."
-      : "The full dashboard: all 42 tools, live. New to Bitcoin? The other tab is the gentle on-ramp.";
+      : "The full dashboard: all 43 tools, live. New to Bitcoin? The other tab is the gentle on-ramp.";
     if (basics && hero && home){
       if (m === "new") hero.parentNode.insertBefore(basics, hero.nextSibling);
       else home.parentNode.insertBefore(basics, home);
