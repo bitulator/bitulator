@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Nostr User Guide — Bitulator</title>
+    <meta name="description" content="What Nostr is, how to join it, and how to stay safe on it — keys, apps, relays, and zaps in plain English. A Bitulator guide.">
+    <style>
+      :root {
+        --bg: #0a1027;
+        --bg-deep: #070d20;
+        --panel: #131f45;
+        --panel-2: #0e1734;
+        --panel-3: #182657;
+        --line: #26336a;
+        --line-soft: #1d2952;
+        --ink: #f2f5fd;
+        --body: #c6d0e8;
+        --muted: #8d9cc4;
+        --yellow: #ffd93b;
+        --yellow-ink: #131313;
+        --green: #4ade80;
+        --red: #ff6b6b;
+        --radius: 14px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--body);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--yellow); }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 72px; }
+
+      /* ---------- Sticky section nav ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 50;
+        background: rgba(10, 16, 39, .92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line-soft);
+      }
+      .topbar-in {
+        max-width: 1060px; margin: 0 auto; padding: 10px 20px;
+        display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      }
+      .brand { display: flex; align-items: center; gap: 9px; color: var(--ink); font-weight: 800; font-size: 18px; text-decoration: none; white-space: nowrap; }
+      .brand .coin {
+        width: 28px; height: 28px; border-radius: 50%;
+        background: var(--yellow); color: #7a5b00;
+        display: inline-flex; align-items: center; justify-content: center;
+        font-weight: 900; font-size: 16px; flex: none;
+      }
+      .topnav { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; }
+      .topnav a {
+        color: var(--body); text-decoration: none; font-size: 14.5px; font-weight: 600;
+        padding: 8px 11px; border-radius: 999px; min-height: 36px; display: inline-flex; align-items: center;
+      }
+      .topnav a:hover { background: var(--panel-3); color: var(--ink); }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 52px 0 8px; }
+      .hero h1 {
+        color: var(--ink); font-size: clamp(38px, 6vw, 58px); line-height: 1.08;
+        margin: 0 0 16px; font-weight: 800; letter-spacing: -0.5px; max-width: 640px;
+      }
+      .hero p.lede { font-size: 19px; color: var(--body); max-width: 560px; margin: 0 0 26px; }
+      .privacy-pill {
+        display: inline-block; border: 1px solid var(--line); border-radius: 999px;
+        padding: 8px 16px; font-size: 14.5px; color: var(--body); margin-bottom: 26px;
+        background: var(--panel-2);
+      }
+      .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+      .btn-yellow {
+        background: var(--yellow); color: var(--yellow-ink); font-weight: 700; font-size: 16px;
+        border: none; border-radius: 999px; padding: 12px 24px; cursor: pointer;
+        text-decoration: none; display: inline-flex; align-items: center; min-height: 48px;
+        box-shadow: 0 0 18px rgba(255, 217, 59, .35);
+      }
+      .btn-ghost {
+        background: var(--panel); color: var(--ink); font-weight: 600; font-size: 16px;
+        border: 1px solid var(--line); border-radius: 999px; padding: 12px 22px;
+        text-decoration: none; display: inline-flex; align-items: center; min-height: 48px;
+      }
+
+      /* ---------- Search ---------- */
+      .finder {
+        margin: 34px 0 6px; background: var(--panel); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 18px 20px;
+      }
+      .finder label { display: block; color: var(--ink); font-weight: 700; margin-bottom: 8px; font-size: 16px; }
+      .finder input {
+        width: 100%; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px;
+        color: var(--ink); font-size: 17px; padding: 12px 14px; min-height: 48px;
+      }
+      .finder input::placeholder { color: var(--muted); }
+      .finder .count { font-size: 14px; color: var(--muted); margin-top: 8px; min-height: 20px; }
+
+      /* ---------- Sections ---------- */
+      section { scroll-margin-top: 76px; }
+      .sec-head { margin: 52px 0 6px; border-bottom: 1px solid var(--line-soft); padding-bottom: 10px; }
+      .sec-head h2 { color: var(--ink); font-size: 27px; margin: 0; font-weight: 800; display: inline; }
+      .sec-head .tag { color: var(--muted); font-size: 16px; margin-left: 10px; }
+      .sec-note { color: var(--body); max-width: 720px; margin: 14px 0 20px; }
+      .sec-tools { margin: 0 0 16px; }
+      .mini-btn {
+        background: var(--panel); color: var(--body); border: 1px solid var(--line);
+        border-radius: 999px; padding: 8px 16px; font-size: 14.5px; font-weight: 600; cursor: pointer; min-height: 38px;
+      }
+      .mini-btn:hover { color: var(--ink); background: var(--panel-3); }
+
+      /* ---------- Guide cards ---------- */
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+      .gcard {
+        background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+        overflow: hidden;
+      }
+      .gcard > summary {
+        list-style: none; cursor: pointer; padding: 16px 18px; min-height: 48px;
+        display: block; position: relative;
+      }
+      .gcard > summary::-webkit-details-marker { display: none; }
+      .gcard > summary:hover { background: var(--panel-3); }
+      .gcard .num {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-width: 26px; height: 26px; border-radius: 50%; padding: 0 6px;
+        background: var(--panel-3); border: 1px solid var(--line);
+        color: var(--yellow); font-size: 13.5px; font-weight: 800; margin-right: 9px; vertical-align: 2px;
+      }
+      .gcard h3 { display: inline; color: var(--ink); font-size: 18px; font-weight: 700; margin: 0; }
+      .gcard .one { display: block; color: var(--muted); font-size: 15px; margin-top: 5px; padding-right: 26px; }
+      .gcard .chev {
+        position: absolute; right: 16px; top: 18px; color: var(--muted); font-size: 15px;
+        transition: transform .18s ease;
+      }
+      .gcard[open ] .chev { transform: rotate(180deg); }
+      .gcard .body { padding: 4px 18px 18px; border-top: 1px solid var(--line-soft); }
+      .gcard .row { margin-top: 12px; }
+      .gcard .row b {
+        display: block; color: var(--yellow); font-size: 13px; font-weight: 800;
+        letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2px;
+      }
+      .gcard .row p { margin: 0; }
+      .gcard .row.warn b { color: var(--red); }
+      .gcard.hidden { display: none; }
+
+      /* ---------- Getting started ---------- */
+      .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+      .step {
+        background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px;
+      }
+      .step .n {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 30px; height: 30px; border-radius: 50%;
+        background: var(--yellow); color: var(--yellow-ink); font-weight: 800; font-size: 16px; margin-bottom: 10px;
+      }
+      .step h3 { color: var(--ink); margin: 0 0 6px; font-size: 18px; }
+      .step p { margin: 0; }
+      .step p + p { margin-top: 8px; }
+      .callout {
+        background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px 20px; margin-top: 16px;
+      }
+      .callout h3 { color: var(--ink); margin: 0 0 8px; font-size: 18px; }
+      .callout p { margin: 0; }
+      .callout ol, .callout ul { margin: 8px 0 0; padding-left: 22px; }
+      .callout li { margin: 4px 0; }
+      .mode-pills { display: inline-flex; background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px; gap: 4px; margin: 4px 0 10px; }
+      .mode-pills span { padding: 8px 18px; border-radius: 999px; font-weight: 700; font-size: 15px; color: var(--body); }
+      .mode-pills span.on { background: var(--yellow); color: var(--yellow-ink); }
+
+      /* ---------- Glossary / safety / FAQ ---------- */
+      .gloss { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin-top: 16px;
+        background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 20px; }
+      .gloss div { padding: 12px 0; border-bottom: 1px solid var(--line-soft); }
+      .gloss div:nth-last-child(-n+2) { border-bottom: none; }
+      .gloss dt { color: var(--ink); font-weight: 700; margin-bottom: 2px; }
+      .gloss dd { margin: 0; }
+      .rules { counter-reset: rule; margin-top: 16px; display: grid; gap: 10px; padding: 0; }
+      .rules li {
+        list-style: none; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 14px 18px 14px 58px; position: relative; margin: 0;
+      }
+      .rules li::before {
+        counter-increment: rule; content: counter(rule);
+        position: absolute; left: 16px; top: 13px;
+        width: 28px; height: 28px; border-radius: 50%;
+        background: var(--yellow); color: var(--yellow-ink);
+        display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px;
+      }
+      .faq { display: grid; gap: 12px; margin-top: 16px; }
+      .faq details { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+      .faq summary { cursor: pointer; padding: 15px 18px; color: var(--ink); font-weight: 700; list-style: none; min-height: 48px; }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq details p { margin: 0; padding: 0 18px 16px; }
+
+      /* ---------- Quick reference ---------- */
+      .ref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; align-items: start; }
+      .ref-box { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px 10px; }
+      .ref-box h3 { color: var(--yellow); margin: 0 0 8px; font-size: 16px; }
+      .ref-box ul { margin: 0; padding: 0; list-style: none; }
+      .ref-box li { padding: 7px 0; border-bottom: 1px solid var(--line-soft); font-size: 15.5px; }
+      .ref-box li:last-child { border-bottom: none; }
+      .ref-box li b { color: var(--ink); font-weight: 700; }
+      .ref-box li span { color: var(--muted); display: block; font-size: 14.5px; }
+
+      footer { margin-top: 60px; border-top: 1px solid var(--line-soft); padding-top: 22px; text-align: center; color: var(--muted); font-size: 15px; }
+      footer .fine { font-size: 14px; margin-top: 6px; }
+      #toTop {
+        position: fixed; right: 18px; bottom: 18px; z-index: 60;
+        width: 48px; height: 48px; border-radius: 50%; border: none; cursor: pointer;
+        background: var(--yellow); color: var(--yellow-ink); font-size: 20px; font-weight: 800;
+        box-shadow: 0 0 16px rgba(255, 217, 59, .4); display: none;
+      }
+
+      @media (max-width: 760px) {
+        .grid, .steps, .gloss, .ref-grid { grid-template-columns: 1fr; }
+        .gloss div:nth-last-child(-n+2) { border-bottom: 1px solid var(--line-soft); }
+        .gloss div:last-child { border-bottom: none; }
+        .hero { padding-top: 36px; }
+        .topnav { margin-left: 0; }
+        body { font-size: 16px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .gcard .chev { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="topbar-in">
+        <a class="brand" href="https://bitulator.xyz"><span class="coin">&#8383;</span>Bitulator</a>
+        <nav class="topnav" aria-label="Guide sections">
+          <a href="#what">What it is</a>
+          <a href="#keys">Your keys</a>
+          <a href="#apps">Pick an app</a>
+          <a href="#start">Set up</a>
+          <a href="#relays">Relays</a>
+          <a href="#zaps">Zaps</a>
+          <a href="#safety">Stay safe</a>
+          <a href="#follow">Bitulator on Nostr</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <header class="hero">
+        <h1>The Nostr user guide.</h1>
+        <p class="lede">What Nostr is, how to join it, and how to stay safe on it &mdash; keys, apps, relays, and zaps, in plain English.</p>
+        <div>
+          <span class="privacy-pill">Nostr has no sign-up form and nothing to buy &mdash; this guide just shows you the door, and the one key rule that keeps your account yours.</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn-yellow" href="#apps">Pick an app</a>
+          <a class="btn-ghost" href="https://bitulator.xyz">Back to Bitulator</a>
+        </div>
+      </header>
+
+      <section id="what">
+        <div class="sec-head"><h2>What Nostr is</h2><span class="tag">A protocol, not a company.</span></div>
+        <p class="sec-note">Nostr is a way for apps to share posts without any company in the middle. If you understand that one sentence, the rest of this guide is just details.</p>
+        <div class="steps">
+          <div class="step">
+            <h3>It&rsquo;s rules, not a platform</h3>
+            <p>Nostr (Notes and Other Stuff Transmitted by Relays) is an open protocol &mdash; a set of rules any app can follow, like email or Bitcoin. There is no Nostr company, no headquarters, no CEO, and no off switch. Nobody can be banned from Nostr itself, because there is nobody running it.</p>
+          </div>
+          <div class="step">
+            <h3>Posts are signed, then carried by relays</h3>
+            <p>Everything you publish &mdash; a post, a like, your profile &mdash; is a small signed note. You sign it with your private key, and independent servers called <strong>relays</strong> store it and pass it to readers. Any app can read from any relay, so your posts are never locked inside one app.</p>
+          </div>
+          <div class="step">
+            <h3>Your feed is just people</h3>
+            <p>There is no algorithm deciding what you see. Your feed is the accounts you follow, newest first. And because Nostr grew up next to Bitcoin, posts can carry <strong>zaps</strong> &mdash; real Lightning tips, from a few sats up, paid straight from reader to writer.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="keys">
+        <div class="sec-head"><h2>Your keys are your account</h2><span class="tag">The one section to read twice.</span></div>
+        <p class="sec-note">On Nostr there is no username-and-password database. Your account <em>is</em> a pair of keys, and everything about Nostr makes more sense once that clicks.</p>
+        <div class="steps">
+          <div class="step">
+            <h3>npub &mdash; your public name</h3>
+            <p>Your public key, written as an <strong>npub1&hellip;</strong> string, is your identity. Share it anywhere: it is how people find and follow you, and it is safe to post in public &mdash; like handing out your email address.</p>
+          </div>
+          <div class="step">
+            <h3>nsec &mdash; your private key</h3>
+            <p>Your private key, written as an <strong>nsec1&hellip;</strong> string, is the whole account: password, identity, and signature in one. Anyone who has it doesn&rsquo;t just log in as you &mdash; on Nostr, they <em>are</em> you, and there is no support desk and no password reset. It can never be recovered or changed.</p>
+          </div>
+          <div class="step">
+            <h3>Back it up like a seed phrase</h3>
+            <p>When an app creates your key, it shows the nsec once. Write it down before you do anything else. Paper is fine as a temporary note while you set up; for the long term, stamp or engrave it in metal (steel or titanium), the same as a Bitcoin seed phrase &mdash; and store it somewhere only you can reach. Never keep the only copy in a screenshot or a notes app.</p>
+          </div>
+          <div class="step">
+            <h3>Let a signer hold it</h3>
+            <p>On the web, don&rsquo;t paste your nsec into websites. A signer extension such as <a href="https://getalby.com" target="_blank" rel="noopener">Alby</a> or nos2x keeps the key in the extension and signs for sites without handing it over &mdash; the same idea as a hardware wallet for your identity.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="apps">
+        <div class="sec-head"><h2>Pick an app</h2><span class="tag">One account works in all of them.</span></div>
+        <p class="sec-note">Apps are just windows into the same network. Start with one, and if you switch later, your account, followers, and posts come with you &mdash; nothing is stored in the app.</p>
+        <div class="ref-grid">
+          <ul>
+            <li><b><a href="https://primal.net" target="_blank" rel="noopener">Primal</a></b><span>The easy start &mdash; web, iPhone and Android, with a built-in Lightning wallet for zaps.</span></li>
+            <li><b><a href="https://www.amethyst.social" target="_blank" rel="noopener">Amethyst</a></b><span>The full-power Android client &mdash; every Nostr feature, deep settings, and fast.</span></li>
+            <li><b><a href="https://damus.io" target="_blank" rel="noopener">Damus</a></b><span>The original iPhone client &mdash; simple, quick, and focused.</span></li>
+            <li><b><a href="https://njump.me" target="_blank" rel="noopener">njump</a></b><span>No app at all &mdash; read any Nostr profile or post as a plain web page.</span></li>
+            <li><b><a href="https://nostrapps.com" target="_blank" rel="noopener">NostrApps</a></b><span>The directory &mdash; every kind of Nostr app, from clients to wallets to games.</span></li>
+            <li><b><a href="https://nostr.how" target="_blank" rel="noopener">Nostr.how</a></b><span>More plain-English guides, including one for each major app.</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="start">
+        <div class="sec-head"><h2>Set up in five steps</h2><span class="tag">About ten minutes, most of it step 3.</span></div>
+        <p class="sec-note">You only do this once. After it, opening any Nostr app with your key is like opening your email in a new program &mdash; everything is already there.</p>
+        <div class="steps">
+          <div class="step">
+            <span class="n">1</span>
+            <h3>Install an app</h3>
+            <p>Primal if you&rsquo;re not sure &mdash; it runs on everything. Get it from the app&rsquo;s own site or your phone&rsquo;s store, not from a link a stranger sent you.</p>
+          </div>
+          <div class="step">
+            <span class="n">2</span>
+            <h3>Create your key</h3>
+            <p>Choose &ldquo;create new account.&rdquo; The app generates your key pair on your device &mdash; no email, no phone number, no permission asked.</p>
+          </div>
+          <div class="step">
+            <span class="n">3</span>
+            <h3>Save your nsec &mdash; now, before anything else</h3>
+            <p>The app shows your private key once, in Settings or during setup. Write it down exactly. Paper for now is fine; move it to stamped or engraved metal for the long term. If you skip this and lose the phone, the account is gone for good.</p>
+          </div>
+          <div class="step">
+            <span class="n">4</span>
+            <h3>Make it yours</h3>
+            <p>Add a display name, a picture, and a line about yourself. This is what makes you followable &mdash; a blank profile with no name looks like a bot, and people skip it.</p>
+          </div>
+          <div class="step">
+            <span class="n">5</span>
+            <h3>Follow people and say hello</h3>
+            <p>Follow a few accounts (Bitulator&rsquo;s npub is at the bottom of this page), and post an introduction &mdash; the <em>#introductions</em> tag is the traditional first post. Your feed fills in from whoever you follow.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="relays">
+        <div class="sec-head"><h2>Relays, in one minute</h2><span class="tag">Servers that work for you, not the other way round.</span></div>
+        <p class="sec-note">Relays are the one new word in Nostr. They are simpler than they sound.</p>
+        <div class="steps">
+          <div class="step">
+            <h3>What they do</h3>
+            <p>A relay is a server that stores signed notes and hands them to whoever asks. Your app connects to several at once &mdash; the big public ones, like relay.damus.io, nos.lol, and relay.primal.net, are the default starting set in most apps.</p>
+          </div>
+          <div class="step">
+            <h3>Defaults are fine</h3>
+            <p>You do not need to choose relays carefully to start. More relays generally means your posts reach further and survive more outages; fewer means a quieter, faster feed. You can change the list any time, in either direction, and nothing breaks.</p>
+          </div>
+          <div class="step">
+            <h3>No relay can hold you hostage</h3>
+            <p>A relay can refuse your posts &mdash; and it changes nothing about your account. Your key, name, and followers live with you, so you just point your app at other relays and carry on. That is the whole point of the design.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="zaps">
+        <div class="sec-head"><h2>Zaps: tips in sats</h2><span class="tag">Lightning, built into the posts.</span></div>
+        <p class="sec-note">A zap is a Lightning payment attached to a post or a profile &mdash; part tip, part thank-you, part signal that something was worth reading.</p>
+        <div class="steps">
+          <div class="step">
+            <h3>What you need</h3>
+            <p>A Lightning wallet or Lightning address connected to your profile. Primal&rsquo;s built-in wallet is the shortest path; Amethyst and Damus connect to a wallet you already have. To <em>receive</em> zaps, your profile needs a Lightning address &mdash; your app&rsquo;s wallet settings are where it lives.</p>
+          </div>
+          <div class="step">
+            <h3>Back up the wallet separately</h3>
+            <p>A wallet inside an app has its <em>own</em> recovery phrase, different from your nsec. Back that phrase up too, the same careful way, before you keep any real amount in the wallet. Your nsec restores your identity; it does not restore the sats.</p>
+          </div>
+          <div class="step">
+            <h3>Start small</h3>
+            <p>Zaps are real Bitcoin moving on Lightning &mdash; instant and not reversible. Send a few sats first, watch it land, then use it freely. It is the friendliest way there is to move your first sats.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="safety">
+        <div class="sec-head"><h2>Stay safe</h2><span class="tag">Four rules cover nearly everything.</span></div>
+        <p class="sec-note">Nostr&rsquo;s freedom cuts both ways: no company can lock you out, and no company can rescue you. These rules are the price of that &mdash; and they are short.</p>
+        <div class="steps">
+          <div class="step">
+            <h3>1. Your nsec is the whole account</h3>
+            <p>Never share it, never type it into a website asking for it, never send it to &ldquo;support.&rdquo; There is no support. Anyone asking for your nsec is trying to become you.</p>
+          </div>
+          <div class="step">
+            <h3>2. Get apps from the source</h3>
+            <p>Fake wallet and social apps are a real thing. Download from the official sites and stores linked in this guide, and check the name letter by letter.</p>
+          </div>
+          <div class="step">
+            <h3>3. Impostors exist</h3>
+            <p>Anyone can copy a name and picture. The npub is the identity &mdash; if the key doesn&rsquo;t match the one you know, it isn&rsquo;t them, no matter how right it looks.</p>
+          </div>
+          <div class="step">
+            <h3>4. The usual scam tells still apply</h3>
+            <p>Giveaways that need a deposit first, urgent investment tips from strangers, romance that turns into trading advice &mdash; Nostr has all of it too, because it has people. The tells are the same ones in Bitulator&rsquo;s scam card.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="follow">
+        <div class="sec-head"><h2>Bitulator on Nostr</h2><span class="tag">Start your follow list here.</span></div>
+        <p class="sec-note">Bitulator&rsquo;s own Nostr page &mdash; the same key in every app. Paste this npub into your app&rsquo;s search, or open it on Primal:</p>
+        <div class="steps">
+          <div class="step">
+            <p style="word-break:break-all"><strong>npub18806adpm4m9d3rfe4pyntd0ks04xjzyruf7k0xncvywm5epl870su5sh9w</strong></p>
+            <p><a href="https://primal.net/p/npub18806adpm4m9d3rfe4pyntd0ks04xjzyruf7k0xncvywm5epl870su5sh9w" target="_blank" rel="noopener noreferrer">Follow Bitulator on Primal</a> &middot; <a href="https://njump.me/npub18806adpm4m9d3rfe4pyntd0ks04xjzyruf7k0xncvywm5epl870su5sh9w" target="_blank" rel="noopener noreferrer">View it on njump</a> &middot; <a href="https://bitulator.xyz/#g-nostr">The Nostr card on Bitulator</a></p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div><a href="https://bitulator.xyz">Bitulator</a> &mdash; bitulator.xyz &middot; Nostr user guide &middot; December 28, 2026</div>
+        <div class="fine">Nostr has no accounts and no company; your key is your account. Nothing on this page is financial advice.</div>
+      </footer>
+    </div>
+
+    <button id="toTop" type="button" aria-label="Back to top">&uarr;</button>
+
+    <script>
+      (function () {
+        var toTop = document.getElementById('toTop');
+        window.addEventListener('scroll', function () {
+          toTop.style.display = window.scrollY > 700 ? 'block' : 'none';
+        }, { passive: true });
+        toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      })();
+    </script>
+  </body>
+</html>

@@ -581,7 +581,7 @@
   <a href="#g-network" data-rail="g-network">Network</a>
   <a href="#g-convert" data-rail="g-convert">Convert &amp; calculate</a>
   <a href="#g-plan" data-rail="g-plan">Plan your stack</a>
-  <a href="#g-learn" data-rail="g-learn">Learn &amp; watch</a>
+  <a href="#g-learn" data-rail="g-learn">Learn &amp; watch</a>   <a href="#g-nostr" data-rail="g-nostr">Nostr</a>
   <a href="#g-basics" data-rail="g-basics">Bitcoin basics</a>
   <a href="#donate" data-rail="donate">Donate</a>
 </nav>
@@ -1417,6 +1417,17 @@
         </div>
       </article>
 
+      
+
+
+    </div>
+  </section>
+
+  <!-- ================= GROUP 6: NOSTR ================= -->
+  <section class="group" id="g-nostr" data-group>
+    <div class="group-head"><h2>Nostr</h2><p>The open social network &mdash; no owner, no algorithm.</p></div>
+    <div class="grid">
+
       <article class="card" data-card data-share="bnos" data-title="Nostr" data-keys="nostr primal amethyst damus decentralized social zaps relays npub nsec learn">
         <div class="card-top"><div class="t"><h3>Nostr</h3><p class="sub">The social network nobody owns &mdash; how it works, and how to join.</p></div><button class="share-btn" type="button" aria-label="Share Nostr" title="Share Nostr" data-share-btn><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="share-feedback" aria-hidden="true">Link copied</span></button><button class="star" type="button" aria-label="Star Nostr" aria-pressed="false">★</button></div>
         <div class="body">
@@ -1435,10 +1446,10 @@
             <li><a href="https://nostrapps.com" target="_blank" rel="noopener">NostrApps</a><span class="d">The directory of Nostr apps &mdash; clients, wallets, tools and more.</span></li>
             <li><a href="https://njump.me" target="_blank" rel="noopener">njump</a><span class="d">Read any Nostr profile or post as a plain web page &mdash; no account needed.</span></li>
           </ul>
+          <p class="note">New to Nostr? The <a href="/nostr-guide">Bitulator Nostr guide</a> walks you through keys, apps, and zaps, step by step.</p>
           <p class="note">Bitulator is on Nostr too &mdash; <a href="https://primal.net/p/npub18806adpm4m9d3rfe4pyntd0ks04xjzyruf7k0xncvywm5epl870su5sh9w" target="_blank" rel="noopener noreferrer">follow Bitulator</a>.</p>
         </div>
       </article>
-
 
     </div>
   </section>
@@ -1829,7 +1840,7 @@
 
   <footer>
     <p class="footer-credit">Made by <a href="https://x.com/countbitcoin" target="_blank" rel="noopener">Unit of A Count</a> w/ ❤️</p>
-    <p class="footer-updated">Last updated December 28, 2026 · v2.49</p>
+    <p class="footer-updated">Last updated December 28, 2026 · v2.50</p>
     <p class="footer-contact"><a href="/contact">Contact</a> · <a href="/user-guide">User Guide</a></p>
     <div class="footer-socials" aria-label="Bitulator on social media">
       <a href="https://github.com/bitulator/bitulator" target="_blank" rel="noopener" aria-label="Bitulator on GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fde047" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.97.72 2.19.72 1.21v3.13c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
@@ -1847,7 +1858,7 @@
   <a href="#g-network"><span class="ic">⛓</span>Network</a>
   <a href="#g-convert"><span class="ic">⇄</span>Convert</a>
   <a href="#g-plan"><span class="ic">◎</span>Plan</a>
-  <a href="#g-learn"><span class="ic">▶</span>Learn</a>
+  <a href="#g-learn"><span class="ic">▶</span>Learn</a>   <a href="#g-nostr"><span class="ic">⚡</span>Nostr</a>
   <button type="button" id="nav-search"><span class="ic">⌕</span>Search</button>
 </nav>
 
@@ -2935,7 +2946,7 @@
     $("search-empty").hidden = !(q && shown === 0);
     $("search-meta").textContent = q
       ? (shown === 0 ? "" : shown + (shown===1 ? " tool matches" : " tools match") + " “" + $("tool-search").value.trim() + "”")
-      : "44 tools in 6 groups — or type to filter instantly.";
+      : "44 tools in 7 groups — or type to filter instantly.";
   }
   $("tool-search").addEventListener("input", applySearch);
   $("nav-search").addEventListener("click", function(){
